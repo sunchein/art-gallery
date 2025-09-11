@@ -97,10 +97,10 @@
             
             <!-- 桌面导航 -->
             <div class="hidden md:flex items-center space-x-8">
-                <a href="#exhibitions" class="hover:text-primary transition-colors">展场</a>
-                <a href="#artworks" class="hover:text-primary transition-colors">作品</a>
-                <a href="#about" class="hover:text-primary transition-colors">关于我们</a>
-                <a href="#contact" class="hover:text-primary transition-colors">联系</a>
+                <a href="#exhibitions" class="hover:text-primary transition-colors nav-link">展场</a>
+                <a href="#artworks" class="hover:text-primary transition-colors nav-link">作品</a>
+                <a href="#about" class="hover:text-primary transition-colors nav-link">关于我们</a>
+                <a href="#contact" class="hover:text-primary transition-colors nav-link">联系</a>
                 <button id="admin-btn" class="text-primary hover:text-secondary transition-colors">
                     <i class="fa fa-cog mr-1"></i> 管理
                 </button>
@@ -115,10 +115,10 @@
         <!-- 移动端导航菜单 -->
         <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
             <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
-                <a href="#exhibitions" class="py-2 hover:text-primary transition-colors">展场</a>
-                <a href="#artworks" class="py-2 hover:text-primary transition-colors">作品</a>
-                <a href="#about" class="py-2 hover:text-primary transition-colors">关于我们</a>
-                <a href="#contact" class="py-2 hover:text-primary transition-colors">联系</a>
+                <a href="#exhibitions" class="py-2 hover:text-primary transition-colors mobile-nav-link">展场</a>
+                <a href="#artworks" class="py-2 hover:text-primary transition-colors mobile-nav-link">作品</a>
+                <a href="#about" class="py-2 hover:text-primary transition-colors mobile-nav-link">关于我们</a>
+                <a href="#contact" class="py-2 hover:text-primary transition-colors mobile-nav-link">联系</a>
                 <button id="mobile-admin-btn" class="text-left text-primary hover:text-secondary transition-colors py-2">
                     <i class="fa fa-cog mr-1"></i> 管理
                 </button>
@@ -136,7 +136,7 @@
                 <p class="text-[clamp(1rem,2vw,1.25rem)] text-neutral-600 mb-8 max-w-2xl mx-auto">
                     展示当代最具影响力的艺术家作品，为艺术爱好者打造沉浸式的视觉体验
                 </p>
-                <a href="#exhibitions" class="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-full font-medium transition-all">
+                <a href="#exhibitions" class="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-full font-medium transition-all scroll-link">
                     浏览展览
                     <i class="fa fa-arrow-right"></i>
                 </a>
@@ -149,7 +149,7 @@
                     <span class="text-white/80 mb-2 text-sm md:text-base">当前展览</span>
                     <h2 class="text-white text-2xl md:text-4xl font-bold mb-2">色彩的叙事</h2>
                     <p class="text-white/90 max-w-2xl mb-6">探索色彩如何讲述故事，呈现15位国际艺术家的当代作品</p>
-                    <a href="#" class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white px-6 py-2 rounded-full font-medium transition-all w-fit">
+                    <a href="#" class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white px-6 py-2 rounded-full font-medium transition-all w-fit exhibition-detail-link" data-id="1">
                         了解详情
                         <i class="fa fa-long-arrow-right"></i>
                     </a>
@@ -351,20 +351,20 @@
                 <div>
                     <h4 class="text-lg font-bold mb-6">快速链接</h4>
                     <ul class="space-y-3">
-                        <li><a href="#exhibitions" class="text-neutral-300 hover:text-white transition-colors">展场</a></li>
-                        <li><a href="#artworks" class="text-neutral-300 hover:text-white transition-colors">作品</a></li>
-                        <li><a href="#about" class="text-neutral-300 hover:text-white transition-colors">关于我们</a></li>
-                        <li><a href="#contact" class="text-neutral-300 hover:text-white transition-colors">联系</a></li>
+                        <li><a href="#exhibitions" class="text-neutral-300 hover:text-white transition-colors scroll-link">展场</a></li>
+                        <li><a href="#artworks" class="text-neutral-300 hover:text-white transition-colors scroll-link">作品</a></li>
+                        <li><a href="#about" class="text-neutral-300 hover:text-white transition-colors scroll-link">关于我们</a></li>
+                        <li><a href="#contact" class="text-neutral-300 hover:text-white transition-colors scroll-link">联系</a></li>
                     </ul>
                 </div>
                 
                 <div>
                     <h4 class="text-lg font-bold mb-6">展览信息</h4>
                     <ul class="space-y-3">
-                        <li><a href="#" class="text-neutral-300 hover:text-white transition-colors">当前展览</a></li>
-                        <li><a href="#" class="text-neutral-300 hover:text-white transition-colors">即将开展</a></li>
-                        <li><a href="#" class="text-neutral-300 hover:text-white transition-colors">过往展览</a></li>
-                        <li><a href="#" class="text-neutral-300 hover:text-white transition-colors">展览申请</a></li>
+                        <li><a href="#" class="text-neutral-300 hover:text-white transition-colors current-exhibitions-link">当前展览</a></li>
+                        <li><a href="#" class="text-neutral-300 hover:text-white transition-colors upcoming-exhibitions-link">即将开展</a></li>
+                        <li><a href="#" class="text-neutral-300 hover:text-white transition-colors past-exhibitions-link">过往展览</a></li>
+                        <li><a href="#" class="text-neutral-300 hover:text-white transition-colors exhibition-application-link">展览申请</a></li>
                     </ul>
                 </div>
                 
@@ -373,8 +373,8 @@
                     <p class="text-neutral-300 mb-4">
                         订阅我们的电子通讯，获取最新展览和活动信息
                     </p>
-                    <form class="flex">
-                        <input type="email" placeholder="您的邮箱地址" class="px-4 py-2 rounded-l-full w-full focus:outline-none text-neutral-800">
+                    <form class="flex" id="newsletter-form">
+                        <input type="email" placeholder="您的邮箱地址" class="px-4 py-2 rounded-l-full w-full focus:outline-none text-neutral-800" required>
                         <button type="submit" class="bg-primary hover:bg-primary/90 px-4 py-2 rounded-r-full transition-colors">
                             <i class="fa fa-paper-plane"></i>
                         </button>
@@ -387,9 +387,9 @@
                     &copy; 2023 Artistry 艺廊. 保留所有权利.
                 </p>
                 <div class="flex space-x-6">
-                    <a href="#" class="text-neutral-400 hover:text-white text-sm transition-colors">隐私政策</a>
-                    <a href="#" class="text-neutral-400 hover:text-white text-sm transition-colors">服务条款</a>
-                    <a href="#" class="text-neutral-400 hover:text-white text-sm transition-colors">Cookie政策</a>
+                    <a href="#" class="text-neutral-400 hover:text-white text-sm transition-colors privacy-policy-link">隐私政策</a>
+                    <a href="#" class="text-neutral-400 hover:text-white text-sm transition-colors terms-of-service-link">服务条款</a>
+                    <a href="#" class="text-neutral-400 hover:text-white text-sm transition-colors cookie-policy-link">Cookie政策</a>
                 </div>
             </div>
         </div>
@@ -406,7 +406,7 @@
             <form id="admin-login-form">
                 <div class="mb-6">
                     <label for="admin-password" class="block text-sm font-medium text-neutral-700 mb-2">密码</label>
-                    <input type="password" id="admin-password" class="w-full px-4 py-3 rounded-lg border border-neutral-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="请输入管理员密码">
+                    <input type="password" id="admin-password" class="w-full px-4 py-3 rounded-lg border border-neutral-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="请输入管理员密码" required>
                 </div>
                 
                 <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-4 rounded-lg transition-colors">
@@ -669,6 +669,12 @@
         </div>
     </div>
 
+    <!-- 通知提示框 -->
+    <div id="notification" class="fixed bottom-6 right-6 bg-primary text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-2 z-50">
+        <i class="fa fa-check-circle"></i>
+        <span id="notification-message">操作成功</span>
+    </div>
+
     <script>
         // 初始化数据
         let exhibitions = JSON.parse(localStorage.getItem('exhibitions')) || [
@@ -788,12 +794,21 @@
                     <div class="p-6">
                         <h3 class="text-xl font-bold mb-3">${exhibition.title}</h3>
                         <p class="text-neutral-600 mb-4 line-clamp-3">${exhibition.description}</p>
-                        <a href="#" class="inline-flex items-center text-primary hover:text-secondary transition-colors font-medium">
+                        <a href="#" class="inline-flex items-center text-primary hover:text-secondary transition-colors font-medium exhibition-detail-link" data-id="${exhibition.id}">
                             了解详情 <i class="fa fa-arrow-right ml-2"></i>
                         </a>
                     </div>
                 `;
                 container.appendChild(exhibitionCard);
+            });
+            
+            // 为展览详情链接添加事件
+            document.querySelectorAll('.exhibition-detail-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const exhibitionId = parseInt(link.dataset.id);
+                    showExhibitionDetail(exhibitionId);
+                });
             });
             
             // 同时更新管理员面板中的展览列表
@@ -828,12 +843,21 @@
                         <h3 class="text-xl font-bold mb-1">${artwork.title}</h3>
                         <p class="text-neutral-600 mb-3">${artwork.artist}, ${artwork.year}</p>
                         <p class="text-neutral-600 mb-4 line-clamp-2">${artwork.description}</p>
-                        <a href="#" class="inline-flex items-center text-primary hover:text-secondary transition-colors font-medium">
+                        <a href="#" class="inline-flex items-center text-primary hover:text-secondary transition-colors font-medium artwork-detail-link" data-id="${artwork.id}">
                             查看详情 <i class="fa fa-arrow-right ml-2"></i>
                         </a>
                     </div>
                 `;
                 container.appendChild(artworkCard);
+            });
+            
+            // 为作品详情链接添加事件
+            document.querySelectorAll('.artwork-detail-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const artworkId = parseInt(link.dataset.id);
+                    showArtworkDetail(artworkId);
+                });
             });
             
             // 同时更新管理员面板中的作品列表
@@ -868,108 +892,4 @@
                     <div class="flex items-center gap-4">
                         <img src="${exhibition.image}" alt="${exhibition.title}" class="w-20 h-20 object-cover rounded">
                         <div>
-                            <h4 class="font-bold">${exhibition.title}</h4>
-                            <p class="text-sm text-neutral-600">${exhibition.date}</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-2">
-                        <button class="edit-exhibition px-3 py-1 bg-primary/10 text-primary rounded hover:bg-primary/20 transition-colors" data-id="${exhibition.id}">
-                            <i class="fa fa-edit"></i> 编辑
-                        </button>
-                        <button class="delete-exhibition px-3 py-1 bg-red-100 text-red-600 rounded hover:bg-red-200 transition-colors" data-id="${exhibition.id}">
-                            <i class="fa fa-trash"></i> 删除
-                        </button>
-                    </div>
-                `;
-                container.appendChild(exhibitionItem);
-            });
-            
-            // 添加编辑和删除事件监听
-            document.querySelectorAll('.edit-exhibition').forEach(button => {
-                button.addEventListener('click', () => editExhibition(parseInt(button.dataset.id)));
-            });
-            
-            document.querySelectorAll('.delete-exhibition').forEach(button => {
-                button.addEventListener('click', () => deleteExhibition(parseInt(button.dataset.id)));
-            });
-        }
-        
-        // 渲染管理员面板中的作品列表
-        function renderAdminArtworks() {
-            const container = document.getElementById('artworks-list');
-            container.innerHTML = '';
-            
-            if (artworks.length === 0) {
-                container.innerHTML = '<p class="text-neutral-500 text-center py-6">暂无作品数据</p>';
-                return;
-            }
-            
-            artworks.forEach(artwork => {
-                const artworkItem = document.createElement('div');
-                artworkItem.className = 'bg-neutral-50 p-4 rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-4';
-                artworkItem.innerHTML = `
-                    <div class="flex items-center gap-4">
-                        <img src="${artwork.images[0]}" alt="${artwork.title}" class="w-20 h-20 object-cover rounded">
-                        <div>
-                            <h4 class="font-bold">${artwork.title}</h4>
-                            <p class="text-sm text-neutral-600">${artwork.artist} · ${getCategoryName(artwork.category)}</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-2">
-                        <div class="mr-2">
-                            <input type="checkbox" class="artwork-select" data-id="${artwork.id}" id="artwork-${artwork.id}">
-                            <label for="artwork-${artwork.id}" class="text-sm cursor-pointer">选择</label>
-                        </div>
-                        <button class="edit-artwork px-3 py-1 bg-primary/10 text-primary rounded hover:bg-primary/20 transition-colors" data-id="${artwork.id}">
-                            <i class="fa fa-edit"></i> 编辑
-                        </button>
-                        <button class="delete-artwork px-3 py-1 bg-red-100 text-red-600 rounded hover:bg-red-200 transition-colors" data-id="${artwork.id}">
-                            <i class="fa fa-trash"></i> 删除
-                        </button>
-                    </div>
-                `;
-                container.appendChild(artworkItem);
-            });
-            
-            // 添加编辑和删除事件监听
-            document.querySelectorAll('.edit-artwork').forEach(button => {
-                button.addEventListener('click', () => editArtwork(parseInt(button.dataset.id)));
-            });
-            
-            document.querySelectorAll('.delete-artwork').forEach(button => {
-                button.addEventListener('click', () => deleteArtwork(parseInt(button.dataset.id)));
-            });
-            
-            // 为作品选择框添加事件监听
-            document.querySelectorAll('.artwork-select').forEach(checkbox => {
-                checkbox.addEventListener('change', updateBatchDeleteButton);
-            });
-        }
-        
-        // 渲染云端文件
-        function renderCloudFiles() {
-            const container = document.getElementById('cloud-files-container');
-            container.innerHTML = '';
-            
-            cloudFiles.forEach(file => {
-                const fileItem = document.createElement('div');
-                fileItem.className = 'cloud-file-item border rounded-lg p-3 cursor-pointer';
-                fileItem.dataset.id = file.id;
-                fileItem.dataset.url = file.url;
-                fileItem.innerHTML = `
-                    <div class="relative aspect-square mb-2 overflow-hidden rounded">
-                        <img src="${file.url}" alt="${file.name}" class="w-full h-full object-cover">
-                        <div class="cloud-file-check absolute top-2 right-2 w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center hidden">
-                            <i class="fa fa-check text-xs"></i>
-                        </div>
-                    </div>
-                    <p class="text-sm font-medium truncate">${file.name}</p>
-                    <p class="text-xs text-neutral-500">${file.date}</p>
-                `;
-                container.appendChild(fileItem);
-                
-                // 添加点击事件
-                fileItem.addEventListener('click', () => {
-                    fileItem.classList.toggle('selected');
-                    const checkIcon = fileItem.querySelector('.cloud-file-check');
-                    checkIcon.classList.toggle('hidden
+                            
