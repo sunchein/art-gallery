@@ -889,4 +889,87 @@
                 button.addEventListener('click', () => editExhibition(parseInt(button.dataset.id)));
             });
             
-            document.querySelectorAll('.delete-exhibition').
+            document.querySelectorAll('.delete-exhibition').forEach(button => {
+                button.addEventListener('click', () => deleteExhibition(parseInt(button.dataset.id)));
+            });
+        }
+        
+        // 渲染管理员面板中的作品列表
+        function renderAdminArtworks() {
+            const container = document.getElementById('artworks-list');
+            container.innerHTML = '';
+            
+            if (artworks.length === 0) {
+                container.innerHTML = '<p class="text-neutral-500 text-center py-6">暂无作品数据</p>';
+                return;
+            }
+            
+            artworks.forEach(artwork => {
+                const artworkItem = document.createElement('div');
+                artworkItem.className = 'bg-neutral-50 p-4 rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-4';
+                artworkItem.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <img src="${artwork.images[0]}" alt="${artwork.title}" class="w-20 h-20 object-cover rounded">
+                        <div>
+                            <h4 class="font-bold">${artwork.title}</h4>
+                            <p class="text-sm text-neutral-600">${artwork.artist} · ${getCategoryName(artwork.category)}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <div class="mr-2">
+                            <input type="checkbox" class="artwork-select" data-id="${artwork.id}" id="artwork-${artwork.id}">
+                            <label for="artwork-${artwork.id}" class="text-sm cursor-pointer">选择</label>
+                        </div>
+                        <button class="edit-artwork px-3 py-1 bg-primary/10 text-primary rounded hover:bg-primary/20 transition-colors" data-id="${artwork.id}">
+                            <i class="fa fa-edit"></i> 编辑
+                        </button>
+                        <button class="delete-artwork px-3 py-1 bg-red-100 text-red-600 rounded hover:bg-red-200 transition-colors" data-id="${artwork.id}">
+                            <i class="fa fa-trash"></i> 删除
+                        </button>
+                    </div>
+                `;
+                container.appendChild(artworkItem);
+            });
+            
+            // 添加编辑和删除事件监听
+            document.querySelectorAll('.edit-artwork').forEach(button => {
+                button.addEventListener('click', () => editArtwork(parseInt(button.dataset.id)));
+            });
+            
+            document.querySelectorAll('.delete-artwork').forEach(button => {
+                button.addEventListener('click', () => deleteArtwork(parseInt(button.dataset.id)));
+            });
+            
+            // 为作品选择框添加事件监听
+            document.querySelectorAll('.artwork-select').forEach(checkbox => {
+                checkbox.addEventListener('change', updateBatchDeleteButton);
+            });
+        }
+        
+        // 渲染云端文件
+        function renderCloudFiles() {
+            const container = document.getElementById('cloud-files-container');
+            container.innerHTML = '';
+            
+            cloudFiles.forEach(file => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'cloud-file-item border rounded-lg p-3 cursor-pointer';
+                fileItem.dataset.id = file.id;
+                fileItem.dataset.url = file.url;
+                fileItem.innerHTML = `
+                    <div class="relative aspect-square mb-2 overflow-hidden rounded">
+                        <img src="${file.url}" alt="${file.name}" class="w-full h-full object-cover">
+                        <div class="cloud-file-check absolute top-2 right-2 w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center hidden">
+                            <i class="fa fa-check text-xs"></i>
+                        </div>
+                    </div>
+                    <p class="text-sm font-medium truncate">${file.name}</p>
+                    <p class="text-xs text-neutral-500">${file.date}</p>
+                `;
+                container.appendChild(fileItem);
+                
+                // 添加点击事件
+                fileItem.addEventListener('click', () => {
+                    fileItem.classList.toggle('selected');
+                    const checkIcon = fileItem.querySelector('.cloud-file-check');
+                    checkIcon.classList.toggle('hidden
