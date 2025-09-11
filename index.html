@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artistry | 畫展藝廊</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E3A8A', // 深藍主色調，傳達藝術的專業與高雅
+                        secondary: '#7C3AED', // 紫色輔助色，增添藝術氣息
+                        neutral: {
+                            100: '#F3F4F6',
+                            200: '#E5E7EB',
+                            300: '#D1D5DB',
+                            800: '#1F2937',
+                            900: '#111827'
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    transitionProperty: {
+                        'height': 'height',
+                        'spacing': 'margin, padding',
+                    }
+                },
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .art-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 2rem;
+            }
+            .art-grid-large {
+                grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            }
+            .hover-lift {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .hover-lift:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            }
+            .image-fade {
+                mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+                -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-neutral-100 text-neutral-800 min-h-screen">
+    <!-- 巡覽列 -->
+    <nav id="main-nav" class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-sm z-50 transition-all duration-300 shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+                    <i class="fa fa-paint-brush text-white"></i>
+                </div>
+                <span class="text-2xl font-bold text-primary">Artistry</span>
+            </a>
+            
+            <!-- 桌面導航 -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#exhibitions" class="hover:text-primary transition-colors">展場</a>
+                <a href="#artworks" class="hover:text-primary transition-colors">作品</a>
+                <a href="#about" class="hover:text-primary transition-colors">關於我們</a>
+                <a href="#contact" class="hover:text-primary transition-colors">聯繫</a>
+                <button id="admin-btn" class="text-primary hover:text-secondary transition-colors">
+                    <i class="fa fa-cog mr-1"></i> 管理
+                </button>
+            </div>
+            
+            <!-- 移動端功能表按鈕 -->
+            <button id="mobile-menu-toggle" class="md:hidden text-neutral-800 text-2xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- 移動端導航菜單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#exhibitions" class="py-2 hover:text-primary transition-colors">展場</a>
+                <a href="#artworks" class="py-2 hover:text-primary transition-colors">作品</a>
+                <a href="#about" class="py-2 hover:text-primary transition-colors">關於我們</a>
+                <a href="#contact" class="py-2 hover:text-primary transition-colors">聯繫</a>
+                <button id="mobile-admin-btn" class="text-left text-primary hover:text-secondary transition-colors py-2">
+                    <i class="fa fa-cog mr-1"></i> 管理
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄區域 -->
+    <section class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-b from-white to-neutral-100">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center mb-12">
+                <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold mb-6 leading-tight">
+                    探索藝術的<span class="text-primary">無限可能</span>
+                </h1>
+                <p class="text-[clamp(1rem,2vw,1.25rem)] text-neutral-600 mb-8 max-w-2xl mx-auto text-balance">
+                    展示當代最具影響力的藝術家作品，為藝術愛好者打造沉浸式的視覺體驗
+                </p>
+                <a href="#exhibitions" class="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-full font-medium transition-all">
+                    流覽展覽
+                    <i class="fa fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <!-- 特色展覽預覽 -->
+            <div class="relative rounded-2xl overflow-hidden shadow-xl max-w-6xl mx-auto">
+                <img src="https://picsum.photos/id/48/1600/800" alt="當前特色展覽" class="w-full h-[400px] md:h-[600px] object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex flex-col justify-end p-8 md:p-12">
+                    <span class="text-white/80 mb-2 text-sm md:text-base">當前展覽</span>
+                    <h2 class="text-white text-2xl md:text-4xl font-bold mb-2">色彩的敘事</h2>
+                    <p class="text-white/90 max-w-2xl mb-6">探索色彩如何講述故事，呈現15位元國際藝術家的當代作品</p>
+                    <a href="#" class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white px-6 py-2 rounded-full font-medium transition-all w-fit">
+                        瞭解詳情
+                        <i class="fa fa-long-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 展場區域 -->
+    <section id="exhibitions" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-bold mb-4">
+                    精選展場
+                </h2>
+                <p class="text-neutral-600">
+                    我們定期舉辦各類主題展覽，展示來自世界各地藝術家的傑出作品，為您帶來多元化的藝術體驗
+                </p>
+            </div>
+            
+            <div id="exhibitions-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 展覽將通過JavaScript動態生成 -->
+            </div>
+            
+            <div class="text-center mt-12">
+                <button id="view-all-exhibitions" class="inline-flex items-center gap-2 border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-3 rounded-full font-medium transition-all">
+                    查看全部展覽
+                    <i class="fa fa-th-large"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品展示區 -->
+    <section id="artworks" class="py-20 bg-neutral-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-bold mb-4">
+                    精選作品
+                </h2>
+                <p class="text-neutral-600">
+                    探索我們收藏的傑出藝術作品，每一件作品都講述著獨特的故事和情感
+                </p>
+            </div>
+            
+            <!-- 作品篩檢程式 -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button class="art-filter-btn active px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="all">
+                    全部作品
+                </button>
+                <button class="art-filter-btn px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="painting">
+                    繪畫
+                </button>
+                <button class="art-filter-btn px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="sculpture">
+                    雕塑
+                </button>
+                <button class="art-filter-btn px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="photography">
+                    攝影
+                </button>
+                <button class="art-filter-btn px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="digital">
+                    數字藝術
+                </button>
+            </div>
+            
+            <!-- 作品網格 -->
+            <div id="artworks-container" class="art-grid">
+                <!-- 作品將通過JavaScript動態生成 -->
+            </div>
+            
+            <div class="text-center mt-12">
+                <button id="load-more-artworks" class="inline-flex items-center gap-2 border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-3 rounded-full font-medium transition-all">
+                    載入更多作品
+                    <i class="fa fa-refresh"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 關於我們 -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-bold mb-6">
+                        關於 Artistry 藝廊
+                    </h2>
+                    <p class="text-neutral-600 mb-6 leading-relaxed">
+                        Artistry 藝廊成立於2010年，是一家致力於推廣當代藝術的專業畫廊。我們堅信藝術的力量能夠跨越文化界限，連接不同背景的人們。
+                    </p>
+                    <p class="text-neutral-600 mb-6 leading-relaxed">
+                        多年來，我們已舉辦超過200場展覽，與全球300多位藝術家建立了合作關係。我們的使命是為藝術家提供展示平臺，為藝術愛好者創造接觸優秀作品的機會。
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary mb-1">13+</div>
+                            <p class="text-neutral-600 text-sm">年行業經驗</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary mb-1">200+</div>
+                            <p class="text-neutral-600 text-sm">舉辦展覽</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary mb-1">300+</div>
+                            <p class="text-neutral-600 text-sm">合作藝術家</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary mb-1">15k+</div>
+                            <p class="text-neutral-600 text-sm">收藏作品</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <img src="https://picsum.photos/id/28/600/800" alt="藝廊空間" class="rounded-lg shadow-md hover-lift">
+                        <img src="https://picsum.photos/id/42/600/400" alt="展覽現場" class="rounded-lg shadow-md hover-lift">
+                    </div>
+                    <div class="space-y-4 mt-8">
+                        <img src="https://picsum.photos/id/41/600/400" alt="藝術活動" class="rounded-lg shadow-md hover-lift">
+                        <img src="https://picsum.photos/id/65/600/800" alt="作品細節" class="rounded-lg shadow-md hover-lift">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯繫我們 -->
+    <section id="contact" class="py-20 bg-neutral-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-bold mb-4">
+                    聯繫我們
+                </h2>
+                <p class="text-neutral-600">
+                    無論您是藝術家希望展出作品，還是藝術愛好者想瞭解更多資訊，都歡迎與我們聯繫
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-sm hover-lift">
+                    <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6">
+                        <i class="fa fa-map-marker text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">地址</h3>
+                    <p class="text-neutral-600 mb-4">上海市黃浦區南京西路1266號恒隆廣場45樓</p>
+                    <p class="text-neutral-600">週一至周日 10:00 - 19:00（節假日不休）</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-sm hover-lift">
+                    <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6">
+                        <i class="fa fa-envelope text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">郵箱</h3>
+                    <p class="text-neutral-600 mb-2"><a href="mailto:info@artistry.com" class="hover:text-primary transition-colors">info@artistry.com</a></p>
+                    <p class="text-neutral-600 mb-2"><a href="mailto:exhibition@artistry.com" class="hover:text-primary transition-colors">exhibition@artistry.com</a></p>
+                    <p class="text-neutral-600"><a href="mailto:collaboration@artistry.com" class="hover:text-primary transition-colors">collaboration@artistry.com</a></p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-sm hover-lift">
+                    <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6">
+                        <i class="fa fa-phone text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">電話</h3>
+                    <p class="text-neutral-600 mb-2"><a href="tel:+862112345678" class="hover:text-primary transition-colors">+86 (21) 1234-5678</a></p>
+                    <p class="text-neutral-600 mb-2"><a href="tel:+862112345679" class="hover:text-primary transition-colors">+86 (21) 1234-5679</a></p>
+                    <div class="flex gap-4 mt-6">
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                            <i class="fa fa-weibo"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                            <i class="fa fa-wechat"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-sm">
+                <h3 class="text-2xl font-bold mb-6 text-center">發送消息</h3>
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-neutral-700 mb-1">姓名</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="您的姓名">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-neutral-700 mb-1">郵箱</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="您的郵箱地址">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-neutral-700 mb-1">主題</label>
+                        <input type="text" id="subject" class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="消息主題">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-neutral-700 mb-1">消息內容</label>
+                        <textarea id="message" rows="5" class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="請輸入您的消息內容..."></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-full font-medium transition-all">
+                            發送消息
+                            <i class="fa fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁腳 -->
+    <footer class="bg-neutral-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <a href="#" class="flex items-center gap-2 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+                            <i class="fa fa-paint-brush text-primary"></i>
+                        </div>
+                        <span class="text-2xl font-bold">Artistry</span>
+                    </a>
+                    <p class="text-neutral-400 mb-6">
+                        致力於推廣當代藝術，為藝術家和藝術愛好者搭建溝通的橋樑。
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-800 flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fa fa-weibo"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-800 flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fa fa-wechat"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-800 flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-800 flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">快速連結</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#exhibitions" class="text-neutral-400 hover:text-white transition-colors">展場</a></li>
+                        <li><a href="#artworks" class="text-neutral-400 hover:text-white transition-colors">作品</a></li>
+                        <li><a href="#about" class="text-neutral-400 hover:text-white transition-colors">關於我們</a></li>
+                        <li><a href="#contact" class="text-neutral-400 hover:text-white transition-colors">聯繫</a></li>
+                        <li><a href="#" class="text-neutral-400 hover:text-white transition-colors">藝術家招募</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">展覽資訊</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-neutral-400 hover:text-white transition-colors">當前展覽</a></li>
+                        <li><a href="#" class="text-neutral-400 hover:text-white transition-colors">即將開展</a></li>
+                        <li><a href="#" class="text-neutral-400 hover:text-white transition-colors">過往展覽</a></li>
+                        <li><a href="#" class="text-neutral-400 hover:text-white transition-colors">展覽預告</a></li>
+                        <li><a href="#" class="text-neutral-400 hover:text-white transition-colors">藝術活動</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">訂閱通訊</h3>
+                    <p class="text-neutral-400 mb-4">訂閱我們的電子通訊，獲取最新展覽和活動資訊</p>
+                    <form class="flex">
+                        <input type="email" placeholder="您的郵箱地址" class="bg-neutral-800 border border-neutral-700 rounded-l-lg px-4 py-2 text-white flex-1 focus:outline-none focus:border-primary">
+                        <button type="submit" class="bg-primary hover:bg-primary/90 transition-colors px-4 rounded-r-lg">
+                            <i class="fa fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-neutral-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-neutral-500 text-sm mb-4 md:mb-0">
+                    © 2023 Artistry 藝廊. 保留所有權利.
+                </p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-neutral-500 text-sm hover:text-white transition-colors">隱私政策</a>
+                    <a href="#" class="text-neutral-500 text-sm hover:text-white transition-colors">服務條款</a>
+                    <a href="#" class="text-neutral-500 text-sm hover:text-white transition-colors">Cookie 政策</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 管理員登錄模態框 -->
+    <div id="admin-login-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full mx-4 transform transition-all">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold">管理員登錄</h3>
+                    <button id="close-login-modal" class="text-neutral-500 hover:text-neutral-800 transition-colors">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <form id="admin-login-form" class="space-y-4">
+                    <div>
+                        <label for="admin-password" class="block text-sm font-medium text-neutral-700 mb-1">請輸入管理員密碼</label>
+                        <input type="password" id="admin-password" class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="輸入密碼">
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white py-3 rounded-lg font-medium transition-all">
+                        登錄
+                    </button>
+                </form>
+                
+                <p id="login-error" class="text-red-500 text-sm mt-4 hidden text-center">密碼錯誤，請重試</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 管理員後臺 -->
+    <div id="admin-panel" class="fixed inset-0 bg-white z-50 transform translate-x-full transition-transform duration-300 overflow-hidden flex flex-col">
+        <div class="border-b border-neutral-200 p-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+                    <i class="fa fa-cogs text-white"></i>
+                </div>
+                <span class="text-xl font-bold text-primary">管理員後臺</span>
+            </div>
+            <button id="close-admin-panel" class="text-neutral-500 hover:text-neutral-800 transition-colors p-2">
+                <i class="fa fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <div class="flex flex-1 overflow-hidden">
+            <!-- 側邊欄導航 -->
+            <div class="w-64 border-r border-neutral-200 bg-neutral-50 p-4 flex-shrink-0">
+                <nav class="space-y-1">
+                    <button class="admin-nav-btn active w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 transition-colors" data-view="exhibitions">
+                        <i class="fa fa-building-o w-5 text-center"></i>
+                        <span>展場管理</span>
+                    </button>
+                    <button class="admin-nav-btn w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 transition-colors" data-view="artworks">
+                        <i class="fa fa-picture-o w-5 text-center"></i>
+                        <span>作品管理</span>
+                    </button>
+                    <button class="admin-nav-btn w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 transition-colors" data-view="settings">
+                        <i class="fa fa-sliders w-5 text-center"></i>
+                        <span>設置</span>
+                    </button>
+                </nav>
+                
+                <div class="mt-8 pt-8 border-t border-neutral-200">
+                    <button id="logout-btn" class="w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 text-red-500 hover:bg-red-50 transition-colors">
+                        <i class="fa fa-sign-out w-5 text-center"></i>
+                        <span>退出登錄</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 內容區域 -->
+            <div class="flex-1 overflow-y-auto p-6">
+                <!-- 展場管理視圖 -->
+                <div id="exhibitions-view" class="admin-view">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold">展場管理</h2>
+                        <button id="add-exhibition-btn" class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg font-medium transition-all flex items-center gap-2">
+                            <i class="fa fa-plus"></i>
+                            <span>新增展覽</span>
+                        </button>
+                    </div>
+                    
+                    <!-- 展覽列表 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-neutral-200 overflow-hidden">
+                        <table class="min-w-full divide-y divide-neutral-200">
+                            <thead class="bg-neutral-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">ID</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">展覽主題</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">展出人</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">日期</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">狀態</th>
+                                    <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-neutral-500 uppercase tracking-wider">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-exhibitions-list" class="bg-white divide-y divide-neutral-200">
+                                <!-- 展覽將通過JavaScript動態生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- 作品管理視圖 -->
+                <div id="artworks-view" class="admin-view hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold">作品管理</h2>
+                        <div class="flex gap-3">
+                            <button id="batch-delete-btn" class="bg-red-500 hover:bg-red-600 text-white px-5 py-2 rounded-lg font-medium transition-all flex items-center gap-2 hidden">
+                                <i class="fa fa-trash"></i>
+                                <span>批量刪除</span>
+                            </button>
+                            <button id="add-artwork-btn" class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg font-medium transition-all flex items-center gap-2">
+                                <i class="fa fa-plus"></i>
+                                <span>新增作品</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 作品清單 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-neutral-200 overflow-hidden">
+                        <div class="p-4 border-b border-neutral-200 flex justify-between items-center">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="select-all-artworks" class="mr-2">
+                                <label for="select-all-artworks" class="text-sm text-neutral-700">全選</label>
+                            </div>
+                            <div>
+                                <select id="filter-artworks-by-exhibition" class="text-sm border border-neutral-300 rounded-lg px-3 py-1">
+                                    <option value="all">所有展覽</option>
+                                    <!-- 展覽選項將通過JavaScript動態生成 -->
+                                </select>
+                            </div>
+                        </div>
+                        <table class="min-w-full divide-y divide-neutral-200">
+                            <thead class="bg-neutral-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider w-12"></th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">ID</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">作品</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">作者</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">類型</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-neutral-500 uppercase tracking-wider">所屬展覽</th>
+                                    <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-neutral-500 uppercase tracking-wider">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-artworks-list" class="bg-white divide-y divide-neutral-200">
+                                <!-- 作品將通過JavaScript動態生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- 設置視圖 -->
+                <div id="settings-view" class="admin-view hidden">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold">系統設置</h2>
+                        <p class="text-neutral-600 mt-2">管理系統參數和配置</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-xl shadow-sm border border-neutral-200 p-6">
+                            <h3 class="text-lg font-semibold mb-4">管理員密碼設置</h3>
+                            <form id="change-password-form" class="space-y-4">
+                                <div>
+                                    <label for="current-password" class="block text-sm font-medium text-neutral-700 mb-1">當前密碼</label>
+                                    <input type="password" id="current-password" class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors">
+                                </div>
+                                <div>
+                                    <label for="new-password" class="block text-sm font-medium text-neutral-700 mb-1">新密碼</label>
+                                    <input type="password" id="new-password" class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors">
+                                </div>
+                                <div>
+                                    <label for="confirm-password" class="block text-sm font-medium text-neutral-700 mb-1">確認新密碼</label>
+                                    <input type="password" id="confirm-password" class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors">
+                                </div>
+                                <button type="submit" class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg font-medium transition-all">
+                                    保存修改
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-sm border border-neutral-200 p-6">
+                            <h3 class="text-lg font-semibold mb-4">網站資訊設置</h3>
+                            <form id="website-settings-form" class="space-y-4">
+                                <div>
+                                    <label for="website-name" class="block text-sm font-medium text-neutral-700 mb-1">網站名稱</label>
+                                    <input type="text" id="website-name" value="Artistry 藝廊" class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors">
+                                </div>
+                                <div>
+                                    <label for="website-description" class="block text-sm font-medium text-neutral-700 mb-1">網站描述</label>
+                                    <textarea id="website-description" rows="3" class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors">致力於推廣當代藝術，為藝術家和藝術愛好者搭建溝通的橋樑。</textarea>
+                                </div>
+                                <button type="submit" class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg font-medium transition-all">
+                                    保存設置
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增/編輯展覽模態框 -->
+    <div id="exhibition-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-neutral-200">
+                <div class="flex justify-between items-center">
+                    <h3 id="exhibition-modal-title" class="text-xl font-bold">新增展覽</h3>
+                    <button id="close-exhibition-modal" class="text-neutral-500 hover:text-neutral-800 transition-colors">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <form id="exhibition-form" class="p-6 space-y-5">
+                <input type="hidden" id="exhibition-id">
+                
+                <div>
+                    <label for="exhibition-title" class="block text-sm font-medium text-neutral-700 mb-1">展覽主題 <span class="text-red-500">*</span></label>
+                    <input type="text" id="exhibition-title" class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="請輸入展覽主題">
+                </div>
+                
+                <div>
+                    <label for="exhibition-artist" class="block text-sm font-medium text-neutral-700 mb-1">展出人 <span class="text-red-500">*</span></label>
+                    <input type="text" id="exhibition-artist" class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="請輸入展出人或機構名稱">
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label for="exhibition-start-date" class="block text-sm font-medium text-neutral-700 mb-1">開始日期 <span class="text-red-500">*</span></label>
+                        <input type="date" id="exhibition-start-date" class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors">
+                    </div>
+                    <div>
+                        <label for="exhibition-end-date" class="block text-sm font-medium text-neutral-700 mb-1">結束日期 <span class="text-red-500">*</span></label>
+                        <input type="date" id="exhibition-end-date" class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors">
+                    </div>
+                </div>
+                
+                <div>
+                    <label for="exhibition-description" class="block text-sm font-medium text-neutral-700 mb-1">展覽描述</label>
+                    <textarea id="exhibition-description" rows="4" class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="請輸入展覽描述資訊"></textarea>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-neutral-700 mb-1">展覽封面圖</label>
+                    <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-neutral-300 border-dashed rounded-lg">
+                        <div class="space-y-1 text-center">
+                            <i class="fa fa-cloud-upload text-3xl text-neutral-400"></i>
+                            <div class="flex text-sm text-neutral-600">
+                                <label for="exhibition-image" class="relative cursor-pointer bg-white rounded-md font-medium text-primary hover:text-primary/80">
+                                    <span>上傳圖片</span>
+                                    <input id="exhibition-image" name="exhibition-image" type="file" accept="image/*" class="sr-only">
+                                </label>
+                                <p class="pl-1">或拖放文件</p>
+                            </div>
+                            <p class="text-xs text-neutral-500">支援 PNG, JPG, GIF 格式</p>
+                        </div>
+                    </div>
+                    <div id="exhibition-image-preview" class="mt-3 hidden">
+                        <img id="exhibition-preview-img" src="" alt="預覽圖" class="max-h-40 rounded-lg">
+                    </div>
+                </div>
+                
+                <div class="flex justify-end gap-3 pt-4 border-t border-neutral-200">
+                    <button type="button" id="cancel-exhibition" class="px-6 py-2 border border-neutral-300 rounded-lg font-medium text-neutral-700 hover:bg-neutral-50 transition-colors">
+                        取消
+                    </button>
+                    <button type="submit" class="px-6 py-2 bg-primary hover:bg-primary/90 text-white rounded-lg font-medium transition-colors">
+                        保存
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 新增/編輯作品模態框 -->
+    <div id="artwork-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-neutral-200">
+                <div class="flex justify-between items-center">
+                    <h3 id="artwork-modal-title" class="text-xl font-bold">新增作品</h3>
+                    <button id="close-artwork-modal" class="text-neutral-500 hover:text-neutral-800 transition-colors">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <form id="artwork-form" class="p-6 space-y-5">
+                <input type="hidden" id="artwork-id">
+                
+                <div>
+                    <label for="artwork-title" class="block text-sm font-medium text-neutral-700 mb-1">作品名稱 <span class="text-red-500">*</span></label>
+                    <input type="text" id="artwork-title" class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="請輸入作品名稱">
+                </div>
+                
+                <div>
+                    <label for="artwork-artist" class="block text-sm font-medium text-neutral-700 mb-1">作者 <span class="text-red-500">*</span></label>
+                    <input type="text" id="artwork-artist" class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="請輸入作者名稱">
+                </div>
+                
+                <div>
+                    <label for="artwork-category" class="block text-sm font-medium text-neutral-700 mb-1">作品類型 <span class="text-red-500">*</span></label>
+                    <select id="artwork-category" class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors">
+                        <option value="">請選擇作品類型</option>
+                        <option value="painting">繪畫</option>
+                        <option value="sculpture">雕塑</option>
+                        <option value="photography">攝影</option>
+                        <option value="digital">數字藝術</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label for="artwork-exhibition" class="block text-sm font-medium text-neutral-700 mb-1">所屬展覽 <span class="text-red-500">*</span></label>
+                    <select id="artwork-exhibition" class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors">
+                        <option value="">請選擇所屬展覽</option>
+                        <!-- 展覽選項將通過JavaScript動態生成 -->
+                    </select>
+                </div>
+                
+                <div>
+                    <label for="artwork-description" class="block text-sm font-medium text-neutral-700 mb-1">作品資訊</label>
+                    <textarea id="artwork-description" rows="4" class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="請輸入作品詳細資訊"></textarea>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-neutral-700 mb-1">作品圖片</label>
+                    <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-neutral-300 border-dashed rounded-lg">
+                        <div class="space-y-1 text-center">
+                            <i class="fa fa-cloud-upload text-3xl text-neutral-400"></i>
+                            <div class="flex text-sm text-neutral-600">
+                                <label for="artwork-image" class="relative cursor-pointer bg-white rounded-md font-medium text-primary hover:text-primary/80">
+                                    <span>上傳圖片</span>
+                                    <input id="artwork-image" name="artwork-image" type="file" accept="image/*" class="sr-only">
+                                </label>
+                                <p class="pl-1">或拖放文件</p>
+                            </div>
+                            <p class="text-xs text-neutral-500">支援 PNG, JPG, GIF 格式</p>
+                        </div>
+                    </div>
+                    <div id="artwork-image-preview" class="mt-3 hidden">
+                        <img id="artwork-preview-img" src="" alt="預覽圖" class="max-h-40 rounded-lg">
+                    </div>
+                </div>
+                
+                <div class="flex justify-end gap-3 pt-4 border-t border-neutral-200">
+                    <button type="button" id="cancel-artwork" class="px-6 py-2 border border-neutral-300 rounded-lg font-medium text-neutral-700 hover:bg-neutral-50 transition-colors">
+                        取消
+                    </button>
+                    <button type="submit" class="px-6 py-2 bg-primary hover:bg-primary/90 text-white rounded-lg font-medium transition-colors">
+                        保存
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 多圖上傳模態框 -->
+    <div id="multi-upload-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full mx-4">
+            <div class="p-6 border-b border-neutral-200">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-bold">批量上傳作品</h3>
+                    <button id="close-multi-upload-modal" class="text-neutral-500 hover:text-neutral-800 transition-colors">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <div class="mb-5">
+                    <label for="multi-upload-exhibition" class="block text-sm font-medium text-neutral-700 mb-1">所屬展覽 <span class="text-red-500">*</span></label>
+                    <select id="multi-upload-exhibition" class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors">
+                        <option value="">請選擇所屬展覽</option>
+                        <!-- 展覽選項將通過JavaScript動態生成 -->
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-neutral-700 mb-1">選擇圖片（可多選）</label>
+                    <div class="mt-1 flex justify-center px-6 pt-10 pb-10 border-2 border-neutral-300 border-dashed rounded-lg">
+                        <div class="space-y-1 text-center">
+                            <i class="fa fa-cloud-upload text-4xl text-neutral-400"></i>
+                            <div class="flex text-sm text-neutral-600 mt-3">
+                                <label for="multi-upload-images" class="relative cursor-pointer bg-white rounded-md font-medium text-primary hover:text-primary/80">
+                                    <span>選擇圖片檔</span>
+                                    <input id="multi-upload-images" name="multi-upload-images" type="file" multiple accept="image/*" class="sr-only">
+                                </label>
+                                <p class="pl-1">或拖放文件到此處</p>
+                            </div>
+                            <p class="text-xs text-neutral-500 mt-2">支援 PNG, JPG, GIF 格式，最多可上傳10張圖片</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 上傳文件列表 -->
+                    <div id="upload-files-list" class="mt-4 hidden">
+                        <h4 class="font-medium text-neutral-700 mb-2">待上傳文件</h4>
+                        <ul id="upload-files" class="space-y-2 max-h-40 overflow-y-auto pr-2">
+                            <!-- 動態生成檔清單 -->
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="flex justify-end gap-3 pt-6 border-t border-neutral-200 mt-6">
+                    <button id="cancel-multi-upload" class="px-6 py-2 border border-neutral-300 rounded-lg font-medium text-neutral-700 hover:bg-neutral-50 transition-colors">
+                        取消
+                    </button>
+                    <button id="confirm-multi-upload" class="px-6 py-2 bg-primary hover:bg-primary/90 text-white rounded-lg font-medium transition-colors">
+                        開始上傳
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 確認刪除模態框 -->
+    <div id="confirm-delete-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full mx-4">
+            <div class="p-6 text-center">
+                <div class="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-4">
+                    <i class="fa fa-exclamation-triangle text-2xl text-red-500"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">確認刪除</h3>
+                <p id="delete-confirmation-text" class="text-neutral-600 mb-6">
+                    您確定要刪除這個項目嗎？此操作無法撤銷。
+                </p>
+                <div class="flex justify-center gap-3">
+                    <button id="cancel-delete" class="px-6 py-2 border border-neutral-300 rounded-lg font-medium text-neutral-700 hover:bg-neutral-50 transition-colors">
+                        取消
+                    </button>
+                    <button id="confirm-delete" class="px-6 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg font-medium transition-colors">
+                        確認刪除
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 成功提示 -->
+    <div id="success-toast" class="fixed bottom-6 right-6 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-2">
+        <i class="fa fa-check-circle"></i>
+        <span id="success-message">操作成功</span>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 全域變數
+        let currentView = 'exhibitions';
+        let deleteType = '';
+        let deleteId = null;
+        let isAdminLoggedIn = false;
+        let adminPassword = 'admin123'; // 預設管理員密碼
+        let selectedArtworkIds = []; // 選中的作品ID
+        
+        // 初始化數據
+        function initData() {
+            // 檢查localStorage中是否已有資料
+            if (!localStorage.getItem('exhibitions')) {
+                // 初始化展覽數據
+                const initialExhibitions = [
+                    {
+                        id: '1',
+                        title: '色彩的敘事',
+                        artist: '國際藝術家聯盟',
+                        startDate: '2023-10-01',
+                        endDate: '2023-11-30',
+                        description: '探索色彩如何講述故事，呈現15位元國際藝術家的當代作品',
+                        image: 'https://picsum.photos/id/96/800/600'
+                    },
+                    {
+                        id: '2',
+                        title: '極簡主義：少即是多',
+                        artist: '當代藝術協會',
+                        startDate: '2023-12-10',
+                        endDate: '2024-01-20',
+                        description: '聚焦當代極簡主義藝術，體驗"少即是多"的美學理念',
+                        image: 'https://picsum.photos/id/65/800/600'
+                    },
+                    {
+                        id: '3',
+                        title: '傳統與現代的對話',
+                        artist: '東西方藝術交流中心',
+                        startDate: '2023-08-05',
+                        endDate: '2023-09-25',
+                        description: '融合傳統藝術技法與現代創作理念，呈現東西方藝術的碰撞',
+                        image: 'https://picsum.photos/id/49/800/600'
+                    }
+                ];
+                localStorage.setItem('exhibitions', JSON.stringify(initialExhibitions));
+            }
+            
+            if (!localStorage.getItem('artworks')) {
+                // 初始化作品資料
+                const initialArtworks = [
+                    {
+                        id: '1',
+                        title: '山間晨霧',
+                        artist: '李明浩',
+                        category: 'painting',
+                        categoryName: '油畫',
+                        exhibitionId: '1',
+                        description: '這幅作品捕捉了山間清晨的神秘氛圍，通過細膩的筆觸展現了自然的寧靜與力量。',
+                        image: 'https://picsum.photos/id/235/800/1000'
+                    },
+                    {
+                        id: '2',
+                        title: '城市光影',
+                        artist: '張曉峰',
+                        category: 'photography',
+                        categoryName: '攝影',
+                        exhibitionId: '1',
+                        description: '通過黑白對比，展現了現代都市中光影交錯的戲劇性瞬間，反映城市生活的快節奏。',
+                        image: 'https://picsum.photos/id/15/800/1000'
+                    },
+                    {
+                        id: '3',
+                        title: '流動的形態',
+                        artist: '王靜',
+                        category: 'sculpture',
+                        categoryName: '青銅雕塑',
+                        exhibitionId: '3',
+                        description: '這件青銅雕塑探索了形態與空間的關係，通過流暢的線條展現了動態的平衡。',
+                        image: 'https://picsum.photos/id/118/800/1000'
+                    },
+                    {
+                        id: '4',
+                        title: '數字夢境',
+                        artist: '陳思遠',
+                        category: 'digital',
+                        categoryName: '數字藝術',
+                        exhibitionId: '2',
+                        description: '結合演算法生成與人工創作，這件作品呈現了一個超現實的數字夢境世界。',
+                        image: 'https://picsum.photos/id/160/800/1000'
+                    },
+                    {
+                        id: '5',
+                        title: '海洋的記憶',
+                        artist: '林海燕',
+                        category: 'painting',
+                        categoryName: '水彩',
+                        exhibitionId: '1',
+                        description: '用水彩的透明質感表現海洋的深邃與變幻，喚起人們對海洋的美好記憶。',
+                        image: 'https://picsum.photos/id/61/800/1000'
+                    },
+                    {
+                        id: '6',
+                        title: '自然的紋理',
+                        artist: '趙田野',
+                        category: 'photography',
+                        categoryName: '微距攝影',
+                        exhibitionId: '3',
+                        description: '通過微距鏡頭捕捉自然界中細微的紋理和圖案，展現大自然的精妙設計。',
+                        image: 'https://picsum.photos/id/29/800/1000'
+                    }
+                ];
+                localStorage.setItem('artworks', JSON.stringify(initialArtworks));
+            }
+            
+            // 從localStorage獲取管理員密碼
+            if (localStorage.getItem('adminPassword')) {
+                adminPassword = localStorage.getItem('adminPassword');
+            }
+        }
+        
+        // 獲取展覽資料
+        function getExhibitions() {
+            return JSON.parse(localStorage.getItem('exhibitions') || '[]');
+        }
+        
+        // 保存展覽資料
+        function saveExhibitions(exhibitions) {
+            localStorage.setItem('exhibitions', JSON.stringify(exhibitions));
+        }
+        
+        // 獲取作品資料
+        function getArtworks() {
+            return JSON.parse(localStorage.getItem('artworks') || '[]');
+        }
+        
+        // 保存作品資料
+        function saveArtworks(artworks) {
+            localStorage.setItem('artworks', JSON.stringify(artworks));
+        }
+        
+        // 生成唯一ID
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
+        }
+        
+        // 獲取展覽狀態
+        function getExhibitionStatus(startDate, endDate) {
+            const now = new Date();
+            const start = new Date(startDate);
+            const end = new Date(endDate);
+            
+            if (now < start) return { status: 'upcoming', text: '即將開展', class: 'bg-secondary/10 text-secondary' };
+            if (now > end) return { status: 'ended', text: '已結束', class: 'bg-neutral-200 text-neutral-700' };
+            return { status: 'ongoing', text: '進行中', class: 'bg-primary/10 text-primary' };
+        }
+        
+        // 渲染展覽列表
+        function renderExhibitions() {
+            const exhibitions = getExhibitions();
+            const container = document.getElementById('exhibitions-container');
+            const adminContainer = document.getElementById('admin-exhibitions-list');
+            
+            // 清空容器
+            container.innerHTML = '';
+            adminContainer.innerHTML = '';
+            
+            if (exhibitions.length === 0) {
+                container.innerHTML = '<p class="col-span-full text-center py-12 text-neutral-500">暫無展覽數據</p>';
+                adminContainer.innerHTML = '<tr><td colspan="6" class="px-6 py-12 text-center text-neutral-500">暫無展覽數據</td></tr>';
+                return;
+            }
+            
+            // 渲染前端展覽列表
+            exhibitions.forEach(exhibition => {
+                const status = getExhibitionStatus(exhibition.startDate, exhibition.endDate);
+                
+                // 前端展示用卡片
+                const card = document.createElement('div');
+                card.className = 'bg-neutral-50 rounded-xl overflow-hidden shadow-md hover-lift exhibition-card';
+                card.setAttribute('data-id', exhibition.id);
+                card.innerHTML = `
+                    <div class="h-64 overflow-hidden">
+                        <img src="${exhibition.image || 'https://picsum.photos/id/96/800/600'}" alt="${exhibition.title}" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold">${exhibition.title}</h3>
+                            <span class="${status.class} text-sm px-3 py-1 rounded-full">${status.text}</span>
+                        </div>
+                        <p class="text-neutral-600 mb-4 line-clamp-2">${exhibition.description || '暫無描述'}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-neutral-500"><i class="fa fa-calendar mr-1"></i> ${formatDate(exhibition.startDate)} - ${formatDate(exhibition.endDate)}</span>
+                            <button class="view-exhibition text-primary hover:text-secondary transition-colors">
+                                查看 <i class="fa fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+                
+                // 管理員列表項
+                const adminRow = document.createElement('tr');
+                adminRow.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-500">${exhibition.id.substring(0, 3).toUpperCase()}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="font-medium text-neutral-900">${exhibition.title}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-500">${exhibition.artist}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-500">${formatDate(exhibition.startDate)} - ${formatDate(exhibition.endDate)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                            status.status === 'ongoing' ? 'bg-green-100 text-green-800' : 
+                            status.status === 'upcoming' ? 'bg-blue-100 text-blue-800' : 
+                            'bg-neutral-100 text-neutral-800'
+                        }">${status.text}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                        <button class="text-primary hover:text-primary/80 mr-3 edit-exhibition" data-id="${exhibition.id}">編輯</button>
+                        <button class="text-red-500 hover:text-red-700 delete-exhibition" data-id="${exhibition.id}">刪除</button>
+                    </td>
+                `;
+                adminContainer.appendChild(adminRow);
+            });
+            
+            // 重新綁定展覽相關事件
+            bindExhibitionEvents();
+            // 更新展覽下拉選項
+            updateExhibitionSelects();
+        }
+        
+        // 渲染作品清單
+        function renderArtworks(filter = 'all', exhibitionId = 'all') {
+            let artworks = getArtworks();
+            const exhibitions = getExhibitions();
+            const container = document.getElementById('artworks-container');
+            const adminContainer = document.getElementById('admin-artworks-list');
+            
+            // 過濾作品
+            if (filter !== 'all') {
+                artworks = artworks.filter(artwork => artwork.category === filter);
+            }
+            
+            if (exhibitionId !== 'all') {
+                artworks = artworks.filter(artwork => artwork.exhibitionId === exhibitionId);
+            }
+            
+            // 清空容器
+            container.innerHTML = '';
+            adminContainer.innerHTML = '';
+            
+            if (artworks.length === 0) {
+                container.innerHTML = '<p class="col-span-full text-center py-12 text-neutral-500">暫無作品資料</p>';
+                adminContainer.innerHTML = '<tr><td colspan="7" class="px-6 py-12 text-center text-neutral-500">暫無作品資料</td></tr>';
+                return;
+            }
+            
+            // 渲染前端作品清單
+            artworks.forEach(artwork => {
+                // 獲取作品所屬展覽名稱
+                const exhibition = exhibitions.find(ex => ex.id === artwork.exhibitionId);
+                const exhibitionName = exhibition ? exhibition.title : '未知展覽';
+                
+                // 前端展示用卡片
+                const card = document.createElement('div');
+                card.className = 'artwork-item hover-lift';
+                card.setAttribute('data-category', artwork.category);
+                card.setAttribute('data-id', artwork.id);
+                card.innerHTML = `
+                    <div class="bg-white rounded-xl overflow-hidden shadow-sm">
+                        <div class="h-80 overflow-hidden">
+                            <img src="${artwork.image || 'https://picsum.photos/id/235/800/1000'}" alt="${artwork.title}" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-semibold mb-1">${artwork.title}</h3>
+                            <p class="text-sm text-neutral-500 mb-3">${artwork.artist} · ${artwork.categoryName}</p>
+                            <p class="text-neutral-600 text-sm line-clamp-2">${artwork.description || '暫無描述'}</p>
+                            <p class="text-xs text-neutral-400 mt-3">${exhibitionName}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+                
+                // 管理員列表項
+                const adminRow = document.createElement('tr');
+                adminRow.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <input type="checkbox" class="artwork-select" data-id="${artwork.id}">
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-500">A${artwork.id.substring(0, 3).toUpperCase()}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                            <div class="h-10 w-10 flex-shrink-0">
+                                <img class="h-10 w-10 rounded object-cover" src="${artwork.image || 'https://picsum.photos/id/235/100/100'}" alt="${artwork.title}">
+                            </div>
+                            <div class="ml-4">
+                                <div class="font-medium text-neutral-900">${artwork.title}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-500">${artwork.artist}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-500">${artwork.categoryName}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-500">${exhibitionName}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                        <button class="text-primary hover:text-primary/80 mr-3 edit-artwork" data-id="${artwork.id}">編輯</button>
+                        <button class="text-red-500 hover:text-red-700 delete-artwork" data-id="${artwork.id}">刪除</button>
+                    </td>
+                `;
+                adminContainer.appendChild(adminRow);
+            });
+            
+            // 重新綁定作品相關事件
+            bindArtworkEvents();
+            // 重置作品選擇狀態
+            resetArtworkSelection();
+        }
+        
+        // 更新所有展覽下拉選項
+        function updateExhibitionSelects() {
+            const exhibitions = getExhibitions();
+            const selects = [
+                document.getElementById('artwork-exhibition'),
+                document.getElementById('filter-artworks-by-exhibition'),
+                document.getElementById('multi-upload-exhibition')
+            ];
+            
+            selects.forEach(select => {
+                if (!select) return;
+                
+                // 保存當前選中值
+                const currentValue = select.value;
+                
+                // 保留第一個選項，清除其他選項
+                while (select.options.length > 1) {
+                    select.remove(1);
+                }
+                
+                // 添加展覽選項
+                exhibitions.forEach(exhibition => {
+                    const option = document.createElement('option');
+                    option.value = exhibition.id;
+                    option.textContent = exhibition.title;
+                    select.appendChild(option);
+                });
+                
+                // 恢復選中值
+                if (currentValue && Array.from(select.options).some(option => option.value === currentValue)) {
+                    select.value = currentValue;
+                }
+            });
+        }
+        
+        // 綁定展覽相關事件
+        function bindExhibitionEvents() {
+            // 查看展覽詳情
+            document.querySelectorAll('.view-exhibition').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const exhibitionId = this.closest('.exhibition-card').getAttribute('data-id');
+                    const exhibitions = getExhibitions();
+                    const exhibition = exhibitions.find(ex => ex.id === exhibitionId);
+                    
+                    if (exhibition) {
+                        alert(`展覽: ${exhibition.title}\n日期: ${formatDate(exhibition.startDate)} - ${formatDate(exhibition.endDate)}\n\n${exhibition.description}`);
+                    }
+                });
+            });
+            
+            // 編輯展覽
+            document.querySelectorAll('.edit-exhibition').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-id');
+                    const exhibitions = getExhibitions();
+                    const exhibition = exhibitions.find(ex => ex.id === id);
+                    
+                    if (exhibition) {
+                        document.getElementById('exhibition-modal-title').textContent = '編輯展覽';
+                        document.getElementById('exhibition-id').value = exhibition.id;
+                        document.getElementById('exhibition-title').value = exhibition.title;
+                        document.getElementById('exhibition-artist').value = exhibition.artist;
+                        document.getElementById('exhibition-start-date').value = exhibition.startDate;
+                        document.getElementById('exhibition-end-date').value = exhibition.endDate;
+                        document.getElementById('exhibition-description').value = exhibition.description || '';
+                        
+                        // 顯示圖片預覽
+                        if (exhibition.image) {
+                            const previewContainer = document.getElementById('exhibition-image-preview');
+                            const previewImg = document.getElementById('exhibition-preview-img');
+                            previewImg.src = exhibition.image;
+                            previewContainer.classList.remove('hidden');
+                        }
+                        
+                        document.getElementById('exhibition-modal').classList.remove('hidden');
+                    }
+                });
+            });
+            
+            // 刪除展覽
+            document.querySelectorAll('.delete-exhibition').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    deleteId = btn.getAttribute('data-id');
+                    deleteType = 'exhibition';
+                    document.getElementById('delete-confirmation-text').textContent = 
+                        '您確定要刪除這個展覽嗎？相關的作品也將被移除。';
+                    document.getElementById('confirm-delete-modal').classList.remove('hidden');
+                });
+            });
+        }
+        
+        // 綁定作品相關事件
+        function bindArtworkEvents() {
+            // 編輯作品
+            document.querySelectorAll('.edit-artwork').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-id');
+                    const artworks = getArtworks();
+                    const artwork = artworks.find(art => art.id === id);
+                    
+                    if (artwork) {
+                        document.getElementById('artwork-modal-title').textContent = '編輯作品';
+                        document.getElementById('artwork-id').value = artwork.id;
+                        document.getElementById('artwork-title').value = artwork.title;
+                        document.getElementById('artwork-artist').value = artwork.artist;
+                        document.getElementById('artwork-category').value = artwork.category;
+                        document.getElementById('artwork-exhibition').value = artwork.exhibitionId;
+                        document.getElementById('artwork-description').value = artwork.description || '';
+                        
+                        // 顯示圖片預覽
+                        if (artwork.image) {
+                            const previewContainer = document.getElementById('artwork-image-preview');
+                            const previewImg = document.getElementById('artwork-preview-img');
+                            previewImg.src = artwork.image;
+                            previewContainer.classList.remove('hidden');
+                        }
+                        
+                        document.getElementById('artwork-modal').classList.remove('hidden');
+                    }
+                });
+            });
+            
+            // 刪除作品
+            document.querySelectorAll('.delete-artwork').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    deleteId = btn.getAttribute('data-id');
+                    deleteType = 'artwork';
+                    document.getElementById('delete-confirmation-text').textContent = 
+                        '您確定要刪除這個作品嗎？此操作無法撤銷。';
+                    document.getElementById('confirm-delete-modal').classList.remove('hidden');
+                });
+            });
+            
+            // 作品選擇
+            document.querySelectorAll('.artwork-select').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const id = this.getAttribute('data-id');
+                    
+                    if (this.checked) {
+                        selectedArtworkIds.push(id);
+                    } else {
+                        selectedArtworkIds = selectedArtworkIds.filter(artId => artId !== id);
+                    }
+                    
+                    // 更新批量刪除按鈕
+                    updateBatchDeleteButton();
+                    // 更新全選狀態
+                    updateSelectAllStatus();
+                });
+            });
+        }
+        
+        // 重置作品選擇狀態
+        function resetArtworkSelection() {
+            selectedArtworkIds = [];
+            document.getElementById('select-all-artworks').checked = false;
+            updateBatchDeleteButton();
+        }
+        
+        // 更新全選狀態
+        function updateSelectAllStatus() {
+            const allArtworks = getArtworks();
+            const filteredArtworks = document.querySelectorAll('#admin-artworks-list tr');
+            const selectAllCheckbox = document.getElementById('select-all-artworks');
+            
+            // 只有當所有可見作品都被選中時才勾選全選框
+            selectAllCheckbox.checked = filteredArtworks.length > 0 && 
+                                      selectedArtworkIds.length === filteredArtworks.length;
+        }
+        
+        // 更新批量刪除按鈕狀態
+        function updateBatchDeleteButton() {
+            const batchDeleteBtn = document.getElementById('batch-delete-btn');
+            
+            if (selectedArtworkIds.length > 0) {
+                batchDeleteBtn.classList.remove('hidden');
+                batchDeleteBtn.innerHTML = `<i class="fa fa-trash"></i> <span>批量刪除 (${selectedArtworkIds.length})</span>`;
+            } else {
+                batchDeleteBtn.classList.add('hidden');
+            }
+        }
+        
+        // 格式化日期
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return `${date.getFullYear()}.${(date.getMonth() + 1).toString().padStart(2, '0')}.${date.getDate().toString().padStart(2, '0')}`;
+        }
+        
+        // 顯示成功提示
+        function showSuccessToast(message) {
+            const toast = document.getElementById('success-toast');
+            const messageElement = document.getElementById('success-message');
+            
+            messageElement.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+        
+        // DOM 元素載入完成後執行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化數據
+            initData();
+            // 渲染展覽和作品
+            renderExhibitions();
+            renderArtworks();
+            
+            // 巡覽列滾動效果
+            const navbar = document.getElementById('main-nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-md');
+                    navbar.classList.remove('shadow-sm');
+                } else {
+                    navbar.classList.add('shadow-sm');
+                    navbar.classList.remove('shadow-md');
+                }
+            });
+            
+            // 移動端菜單切換
+            const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                if (mobileMenu.classList.contains('hidden')) {
+                    mobileMenuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+                } else {
+                    mobileMenuToggle.innerHTML = '<i class="fa fa-times"></i>';
+                }
+            });
+            
+            // 作品篩檢程式
+            const filterButtons = document.querySelectorAll('.art-filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // 移除所有按鈕的活動狀態
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-primary', 'text-white');
+                        btn.classList.add('bg-neutral-200', 'text-neutral-700');
+                    });
+                    
+                    // 添加當前按鈕的活動狀態
+                    button.classList.add('active', 'bg-primary', 'text-white');
+                    button.classList.remove('bg-neutral-200', 'text-neutral-700');
+                    
+                    // 獲取過濾類別
+                    const category = button.getAttribute('data-filter');
+                    
+                    // 過濾作品
+                    renderArtworks(category);
+                });
+            });
+            
+            // 預設啟動第一個篩檢程式按鈕
+            filterButtons[0].classList.add('active', 'bg-primary', 'text-white');
+            filterButtons[0].classList.remove('bg-neutral-200', 'text-neutral-700');
+            
+            // 管理員登錄相關
+            const adminBtn = document.getElementById('admin-btn');
+            const mobileAdminBtn = document.getElementById('mobile-admin-btn');
+            const adminLoginModal = document.getElementById('admin-login-modal');
+            const closeLoginModal = document.getElementById('close-login-modal');
+            const adminLoginForm = document.getElementById('admin-login-form');
+            const loginError = document.getElementById('login-error');
+            const adminPanel = document.getElementById('admin-panel');
+            const closeAdminPanel = document.getElementById('close-admin-panel');
+            const logoutBtn = document.getElementById('logout-btn');
+            
+            // 打開登錄模態框
+            adminBtn.addEventListener('click', () => {
+                adminLoginModal.classList.remove('hidden');
+                document.getElementById('admin-password').focus();
+            });
+            
+            mobileAdminBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+                adminLoginModal.classList.remove('hidden');
+                document.getElementById('admin-password').focus();
+            });
+            
+            // 關閉登錄模態框
+            closeLoginModal.addEventListener('click', () => {
+                adminLoginModal.classList.add('hidden');
+                loginError.classList.add('hidden');
+                adminLoginForm.reset();
+            });
+            
+            // 管理員登錄表單提交
+            adminLoginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const password = document.getElementById('admin-password').value;
+                
+                if (password === adminPassword) {
+                    // 登錄成功
+                    isAdminLoggedIn = true;
+                    adminLoginModal.classList.add('hidden');
+                    adminLoginForm.reset();
+                    adminPanel.classList.remove('translate-x-full');
+                } else {
+                    // 登錄失敗
+                    loginError.classList.remove('hidden');
+                    setTimeout(() => {
+                        loginError.classList.add('hidden');
+                    }, 3000);
+                }
+            });
+            
+            // 關閉管理員面板
+            closeAdminPanel.addEventListener('click', () => {
+                adminPanel.classList.add('translate-x-full');
+            });
+            
+            // 退出登錄
+            logoutBtn.addEventListener('click', () => {
+                isAdminLoggedIn = false;
+                adminPanel.classList.add('translate-x-full');
+            });
+            
+            // 管理員導航切換
+            const adminNavBtns = document.querySelectorAll('.admin-nav-btn');
+            const adminViews = document.querySelectorAll('.admin-view');
+            
+            adminNavBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const view = btn.getAttribute('data-view');
+                    
+                    // 更新導航按鈕狀態
+                    adminNavBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-primary/10', 'text-primary');
+                        b.classList.add('text-neutral-700');
+                    });
+                    
+                    btn.classList.add('active', 'bg-primary/10', 'text-primary');
+                    btn.classList.remove('text-neutral-700');
+                    
+                    // 更新視圖
+                    adminViews.forEach(v => {
+                        v.classList.add('hidden');
+                    });
+                    
+                    document.getElementById(`${view}-view`).classList.remove('hidden');
+                    currentView = view;
+                });
+            });
+            
+            // 新增展覽
+            const addExhibitionBtn = document.getElementById('add-exhibition-btn');
+            const exhibitionModal = document.getElementById('exhibition-modal');
+            const exhibitionModalTitle = document.getElementById('exhibition-modal-title');
+            const closeExhibitionModal = document.getElementById('close-exhibition-modal');
+            const cancelExhibition = document.getElementById('cancel-exhibition');
+            const exhibitionForm = document.getElementById('exhibition-form');
+            const exhibitionImage = document.getElementById('exhibition-image');
+            const exhibitionImagePreview = document.getElementById('exhibition-image-preview');
+            const exhibitionPreviewImg = document.getElementById('exhibition-preview-img');
+            
+            addExhibitionBtn.addEventListener('click', () => {
+                exhibitionModalTitle.textContent = '新增展覽';
+                exhibitionForm.reset();
+                document.getElementById('exhibition-id').value = '';
+                exhibitionImagePreview.classList.add('hidden');
+                exhibitionModal.classList.remove('hidden');
+            });
+            
+            // 展覽圖片預覽
+            exhibitionImage.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        exhibitionPreviewImg.src = e.target.result;
+                        exhibitionImagePreview.classList.remove('hidden');
+                    }
+                    
+                    reader.readAsDataURL(e.target.files[0]);
+                }
+            });
+            
+            // 關閉展覽模態框
+            closeExhibitionModal.addEventListener('click', () => {
+                exhibitionModal.classList.add('hidden');
+            });
+            
+            cancelExhibition.addEventListener('click', () => {
+                exhibitionModal.classList.add('hidden');
+            });
+            
+            // 提交展覽表單
+            exhibitionForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const id = document.getElementById('exhibition-id').value || generateId();
+                const title = document.getElementById('exhibition-title').value;
+                const artist = document.getElementById('exhibition-artist').value;
+                const startDate = document.getElementById('exhibition-start-date').value;
+                const endDate = document.getElementById('exhibition-end-date').value;
+                const description = document.getElementById('exhibition-description').value;
+                
+                // 簡單驗證
+                if (!title || !artist || !startDate || !endDate) {
+                    alert('請填寫所有必填欄位');
+                    return;
+                }
+                
+                if (new Date(startDate) > new Date(endDate)) {
+                    alert('開始日期不能晚於結束日期');
+                    return;
+                }
+                
+                const exhibitions = getExhibitions();
+                let image = '';
+                
+                // 檢查是否有新上傳的圖片
+                if (exhibitionImage.files && exhibitionImage.files[0]) {
+                    // 在實際應用中，這裡會上傳到伺服器並獲取URL
+                    // 這裡簡單處理為顯示本地預覽
+                    image = exhibitionPreviewImg.src;
+                } else {
+                    // 如果是編輯且沒有新圖片，則保留原圖片
+                    const existingExhibition = exhibitions.find(ex => ex.id === id);
+                    image = existingExhibition ? existingExhibition.image : '';
+                }
+                
+                // 如果沒有圖片，使用預設圖片
+                if (!image) {
+                    image = `https://picsum.photos/id/${Math.floor(Math.random() * 100)}/800/600`;
+                }
+                
+                const exhibitionData = {
+                    id,
+                    title,
+                    artist,
+                    startDate,
+                    endDate,
+                    description,
+                    image
+                };
+                
+                // 保存展覽資料
+                if (document.getElementById('exhibition-id').value) {
+                    // 編輯現有展覽
+                    const index = exhibitions.findIndex(ex => ex.id === id);
+                    exhibitions[index] = exhibitionData;
+                } else {
+                    // 添加新展覽
+                    exhibitions.push(exhibitionData);
+                }
+                
+                saveExhibitions(exhibitions);
+                
+                // 重新渲染
+                renderExhibitions();
+                renderArtworks();
+                
+                // 關閉模態框並顯示提示
+                exhibitionModal.classList.add('hidden');
+                showSuccessToast(document.getElementById('exhibition-id').value ? '展覽更新成功' : '展覽添加成功');
+            });
+            
+            // 新增作品
+            const addArtworkBtn = document.getElementById('add-artwork-btn');
+            const artworkModal = document.getElementById('artwork-modal');
+            const artworkModalTitle = document.getElementById('artwork-modal-title');
+            const closeArtworkModal = document.getElementById('close-artwork-modal');
+            const cancelArtwork = document.getElementById('cancel-artwork');
+            const artworkForm = document.getElementById('artwork-form');
+            const artworkImage = document.getElementById('artwork-image');
+            const artworkImagePreview = document.getElementById('artwork-image-preview');
+            const artworkPreviewImg = document.getElementById('artwork-preview-img');
+            const multiUploadModal = document.getElementById('multi-upload-modal');
+            
+            addArtworkBtn.addEventListener('click', () => {
+                // 檢查是否按住Shift鍵，判斷是單圖還是多圖上傳
+                const handleKeyDown = function(e) {
+                    if (e.shiftKey) {
+                        // 打開多圖上傳
+                        multiUploadModal.classList.remove('hidden');
+                        document.removeEventListener('keydown', handleKeyDown);
+                    } else {
+                        // 打開單圖上傳
+                        artworkModalTitle.textContent = '新增作品';
+                        artworkForm.reset();
+                        document.getElementById('artwork-id').value = '';
+                        artworkImagePreview.classList.add('hidden');
+                        artworkModal.classList.remove('hidden');
+                        document.removeEventListener('keydown', handleKeyDown);
+                    }
+                };
+                
+                document.addEventListener('keydown', handleKeyDown, { once: true });
+                
+                // 如果用戶沒有按任何鍵，300ms後默認打開單圖上傳
+                setTimeout(() => {
+                    if (!artworkModal.classList.contains('hidden') && !multiUploadModal.classList.contains('hidden')) {
+                        artworkModalTitle.textContent = '新增作品';
+                        artworkForm.reset();
+                        document.getElementById('artwork-id').value = '';
+                        artworkImagePreview.classList.add('hidden');
+                        artworkModal.classList.remove('hidden');
+                    }
+                }, 300);
+            });
+            
+            // 作品圖片預覽
+            artworkImage.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        artworkPreviewImg.src = e.target.result;
+                        artworkImagePreview.classList.remove('hidden');
+                    }
+                    
+                    reader.readAsDataURL(e.target.files[0]);
+                }
+            });
+            
+            // 關閉作品模態框
+            closeArtworkModal.addEventListener('click', () => {
+                artworkModal.classList.add('hidden');
+            });
+            
+            cancelArtwork.addEventListener('click', () => {
+                artworkModal.classList.add('hidden');
+            });
+            
+            // 提交作品表單
+            artworkForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const id = document.getElementById('artwork-id').value || generateId();
+                const title = document.getElementById('artwork-title').value;
+                const artist = document.getElementById('artwork-artist').value;
+                const category = document.getElementById('artwork-category').value;
+                const exhibitionId = document.getElementById('artwork-exhibition').value;
+                const description = document.getElementById('artwork-description').value;
+                
+                // 簡單驗證
+                if (!title || !artist || !category || !exhibitionId) {
+                    alert('請填寫所有必填欄位');
+                    return;
+                }
+                
+                const artworks = getArtworks();
+                const exhibitions = getExhibitions();
+                let image = '';
+                
+                // 獲取類別名稱
+                const categoryNames = {
+                    'painting': '繪畫',
+                    'sculpture': '雕塑',
+                    'photography': '攝影',
+                    'digital': '數字藝術',
+                    'other': '其他'
+                };
+                const categoryName = categoryNames[category] || category;
+                
+                // 檢查是否有新上傳的圖片
+                if (artworkImage.files && artworkImage.files[0]) {
+                    // 在實際應用中，這裡會上傳到伺服器並獲取URL
+                    // 這裡簡單處理為顯示本地預覽
+                    image = artworkPreviewImg.src;
+                } else {
+                    // 如果是編輯且沒有新圖片，則保留原圖片
+                    const existingArtwork = artworks.find(art => art.id === id);
+                    image = existingArtwork ? existingArtwork.image : '';
+                }
+                
+                // 如果沒有圖片，使用預設圖片
+                if (!image) {
+                    image = `https://picsum.photos/id/${Math.floor(Math.random() * 200)}/800/1000`;
+                }
+                
+                const artworkData = {
+                    id,
+                    title,
+                    artist,
+                    category,
+                    categoryName,
+                    exhibitionId,
+                    description,
+                    image
+                };
+                
+                // 保存作品資料
+                if (document.getElementById('artwork-id').value) {
+                    // 編輯現有作品
+                    const index = artworks.findIndex(art => art.id === id);
+                    artworks[index] = artworkData;
+                } else {
+                    // 添加新作品
+                    artworks.push(artworkData);
+                }
+                
+                saveArtworks(artworks);
+                
+                // 重新渲染
+                renderArtworks();
+                
+                // 關閉模態框並顯示提示
+                artworkModal.classList.add('hidden');
+                showSuccessToast(document.getElementById('artwork-id').value ? '作品更新成功' : '作品添加成功');
+            });
+            
+            // 多圖上傳相關
+            const multiUploadImages = document.getElementById('multi-upload-images');
+            const uploadFilesList = document.getElementById('upload-files-list');
+            const uploadFiles = document.getElementById('upload-files');
+            const closeMultiUploadModal = document.getElementById('close-multi-upload-modal');
+            const cancelMultiUpload = document.getElementById('cancel-multi-upload');
+            const confirmMultiUpload = document.getElementById('confirm-multi-upload');
+            
+            // 選擇多圖檔
+            multiUploadImages.addEventListener('change', (e) => {
+                const files = e.target.files;
+                if (files.length > 0) {
+                    uploadFilesList.classList.remove('hidden');
+                    uploadFiles.innerHTML = '';
+                    
+                    // 限制最多上傳10張圖片
+                    const maxFiles = Math.min(files.length, 10);
+                    
+                    for (let i = 0; i < maxFiles; i++) {
+                        const file = files[i];
+                        const li = document.createElement('li');
+                        li.className = 'flex justify-between items-center p-2 bg-neutral-50 rounded-lg';
+                        li.innerHTML = `
+                            <div class="flex items-center">
+                                <i class="fa fa-file-image-o text-primary mr-2"></i>
+                                <span class="text-sm truncate max-w-[250px]">${file.name}</span>
+                            </div>
+                            <button type="button" class="text-red-500 hover:text-red-700 remove-upload-file" data-index="${i}">
+                                <i class="fa fa-times"></i>
+                            </button>
+                        `;
+                        uploadFiles.appendChild(li);
+                    }
+                    
+                    // 添加刪除檔事件
+                    document.querySelectorAll('.remove-upload-file').forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            this.closest('li').remove();
+                            
+                            // 如果沒有檔了，隱藏列表
+                            if (uploadFiles.children.length === 0) {
+                                uploadFilesList.classList.add('hidden');
+                            }
+                        });
+                    });
+                }
+            });
+            
+            // 關閉多圖上傳模態框
+            closeMultiUploadModal.addEventListener('click', () => {
+                multiUploadModal.classList.add('hidden');
+                multiUploadImages.value = '';
+                uploadFilesList.classList.add('hidden');
+                uploadFiles.innerHTML = '';
+            });
+            
+            cancelMultiUpload.addEventListener('click', () => {
+                multiUploadModal.classList.add('hidden');
+                multiUploadImages.value = '';
+                uploadFilesList.classList.add('hidden');
+                uploadFiles.innerHTML = '';
+            });
+            
+            // 確認多圖上傳
+            confirmMultiUpload.addEventListener('click', () => {
+                const exhibitionId = document.getElementById('multi-upload-exhibition').value;
+                const filesCount = uploadFiles.children.length;
+                
+                if (!exhibitionId) {
+                    alert('請選擇所屬展覽');
+                    return;
+                }
+                
+                if (filesCount === 0) {
+                    alert('請選擇要上傳的圖片');
+                    return;
+                }
+                
+                const artworks = getArtworks();
+                const exhibitions = getExhibitions();
+                const exhibition = exhibitions.find(ex => ex.id === exhibitionId);
+                
+                if (!exhibition) {
+                    alert('所選展覽不存在');
+                    return;
+                }
+                
+                // 模擬批量上傳
+                // 在實際應用中，這裡會迴圈上傳每個文件並保存
+                for (let i = 0; i < filesCount; i++) {
+                    const id = generateId();
+                    // 使用隨機圖片作為示例
+                    const image = `https://picsum.photos/id/${Math.floor(Math.random() * 300)}/800/1000`;
+                    
+                    artworks.push({
+                        id,
+                        title: `批量上傳作品 ${i + 1}`,
+                        artist: '未知藝術家',
+                        category: 'other',
+                        categoryName: '其他',
+                        exhibitionId,
+                        description: `這是批量上傳的作品 ${i + 1}`,
+                        image
+                    });
+                }
+                
+                saveArtworks(artworks);
+                
+                // 重新渲染
+                renderArtworks();
+                
+                // 關閉模態框並顯示提示
+                multiUploadModal.classList.add('hidden');
+                multiUploadImages.value = '';
+                uploadFilesList.classList.add('hidden');
+                uploadFiles.innerHTML = '';
+                showSuccessToast(`成功上傳 ${filesCount} 個作品`);
+            });
+            
+            // 作品全選/取消全選
+            const selectAllArtworks = document.getElementById('select-all-artworks');
+            
+            selectAllArtworks.addEventListener('change', () => {
+                const isChecked = selectAllArtworks.checked;
+                const checkboxes = document.querySelectorAll('.artwork-select');
+                
+                checkboxes.forEach(checkbox => {
+                    const id = checkbox.getAttribute('data-id');
+                    checkbox.checked = isChecked;
+                    
+                    if (isChecked && !selectedArtworkIds.includes(id)) {
+                        selectedArtworkIds.push(id);
+                    } else if (!isChecked && selectedArtworkIds.includes(id)) {
+                        selectedArtworkIds = selectedArtworkIds.filter(artId => artId !== id);
+                    }
+                });
+                
+                // 更新批量刪除按鈕
+                updateBatchDeleteButton();
+            });
+            
+            // 批量刪除
+            const batchDeleteBtn = document.getElementById('batch-delete-btn');
+            
+            batchDeleteBtn.addEventListener('click', () => {
+                if (selectedArtworkIds.length === 0) return;
+                
+                document.getElementById('delete-confirmation-text').textContent = 
+                    `您確定要刪除選中的 ${selectedArtworkIds.length} 個作品嗎？此操作無法撤銷。`;
+                deleteType = 'batch-artworks';
+                document.getElementById('confirm-delete-modal').classList.remove('hidden');
+            });
+            
+            // 按展覽篩選作品
+            const filterArtworksByExhibition = document.getElementById('filter-artworks-by-exhibition');
+            
+            filterArtworksByExhibition.addEventListener('change', () => {
+                const exhibitionId = filterArtworksByExhibition.value;
+                const activeFilter = document.querySelector('.art-filter-btn.active').getAttribute('data-filter');
+                
+                renderArtworks(activeFilter, exhibitionId);
+            });
+            
+            // 刪除確認模態框
+            const confirmDeleteModal = document.getElementById('confirm-delete-modal');
+            const cancelDelete = document.getElementById('cancel-delete');
+            const confirmDelete = document.getElementById('confirm-delete');
+            
+            // 取消刪除
+            cancelDelete.addEventListener('click', () => {
+                confirmDeleteModal.classList.add('hidden');
+                deleteType = '';
+                deleteId = null;
+            });
+            
+            // 確認刪除
+            confirmDelete.addEventListener('click', () => {
+                confirmDeleteModal.classList.add('hidden');
+                
+                if (deleteType === 'exhibition' && deleteId) {
+                    // 刪除展覽及相關作品
+                    let exhibitions = getExhibitions();
+                    let artworks = getArtworks();
+                    
+                    // 刪除展覽
+                    exhibitions = exhibitions.filter(ex => ex.id !== deleteId);
+                    // 刪除關聯作品
+                    artworks = artworks.filter(art => art.exhibitionId !== deleteId);
+                    
+                    saveExhibitions(exhibitions);
+                    saveArtworks(artworks);
+                    
+                    // 重新渲染
+                    renderExhibitions();
+                    renderArtworks();
+                    
+                    showSuccessToast('展覽刪除成功');
+                } else if (deleteType === 'artwork' && deleteId) {
+                    // 刪除單個作品
+                    let artworks = getArtworks();
+                    artworks = artworks.filter(art => art.id !== deleteId);
+                    saveArtworks(artworks);
+                    
+                    // 重新渲染
+                    renderArtworks();
+                    
+                    showSuccessToast('作品刪除成功');
+                } else if (deleteType === 'batch-artworks') {
+                    // 批量刪除作品
+                    let artworks = getArtworks();
+                    artworks = artworks.filter(art => !selectedArtworkIds.includes(art.id));
+                    saveArtworks(artworks);
+                    
+                    // 重新渲染
+                    renderArtworks();
+                    
+                    showSuccessToast(`成功刪除 ${selectedArtworkIds.length} 個作品`);
+                    
+                    // 重置選擇
+                    selectedArtworkIds = [];
+                    updateBatchDeleteButton();
+                }
+                
+                deleteType = '';
+                deleteId = null;
+            });
+            
+            // 密碼修改表單
+            const changePasswordForm = document.getElementById('change-password-form');
+            
+            changePasswordForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const currentPassword = document.getElementById('current-password').value;
+                const newPassword = document.getElementById('new-password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+                
+                if (currentPassword !== adminPassword) {
+                    alert('當前密碼不正確');
+                    return;
+                }
+                
+                if (newPassword !== confirmPassword) {
+                    alert('兩次輸入的新密碼不一致');
+                    return;
+                }
+                
