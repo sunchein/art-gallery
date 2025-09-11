@@ -63,6 +63,24 @@
                 color: white;
                 border-color: #1E3A8A;
             }
+            .file-drop-area {
+                border: 2px dashed #D1D5DB;
+                transition: all 0.3s ease;
+            }
+            .file-drop-area:hover, .file-drop-area.active {
+                border-color: #1E3A8A;
+                background-color: #F0F4FF;
+            }
+            .cloud-file-item {
+                transition: all 0.2s ease;
+            }
+            .cloud-file-item:hover {
+                background-color: #F3F4F6;
+            }
+            .cloud-file-item.selected {
+                background-color: #DBEAFE;
+                border-color: #93C5FD;
+            }
         }
     </style>
 </head>
@@ -218,7 +236,6 @@
                     <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-bold mb-6">
                         关于 Artistry 艺廊
                     </h2>
-                    <!-- 在这里修改"关于我们"的内容 -->
                     <p class="text-neutral-600 mb-6 leading-relaxed">
                         Artistry 艺廊成立于2010年，是一家致力于推广当代艺术的专业画廊。我们坚信艺术的力量能够跨越文化界限，连接不同背景的人们。
                     </p>
@@ -265,14 +282,12 @@
                 <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-bold mb-4">
                     联系我们
                 </h2>
-                <!-- 在这里修改联系部分的描述文字 -->
                 <p class="text-neutral-600">
                     无论您是艺术家希望展出作品，还是艺术爱好者想了解更多信息，都欢迎与我们联系
                 </p>
             </div>
             
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- 在这里修改联系信息 -->
                 <div class="bg-white p-8 rounded-xl shadow-sm hover-lift">
                     <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6">
                         <i class="fa fa-map-marker text-primary text-xl"></i>
@@ -437,9 +452,20 @@
             
             <!-- 管理作品标签内容 -->
             <div class="admin-tab-content hidden" id="artworks-tab">
-                <button id="add-artwork-btn" class="mb-6 inline-flex items-center gap-2 bg-secondary hover:bg-secondary/90 text-white px-6 py-2 rounded-lg font-medium transition-all">
-                    <i class="fa fa-plus"></i> 添加新作品
-                </button>
+                <div class="flex justify-between items-center mb-6">
+                    <button id="add-artwork-btn" class="inline-flex items-center gap-2 bg-secondary hover:bg-secondary/90 text-white px-6 py-2 rounded-lg font-medium transition-all">
+                        <i class="fa fa-plus"></i> 添加新作品
+                    </button>
+                    
+                    <div class="flex items-center gap-3">
+                        <button id="select-all-artworks" class="px-4 py-2 border border-neutral-300 rounded-lg text-sm font-medium hover:bg-neutral-100 transition-colors">
+                            <i class="fa fa-check-square-o mr-1"></i> 全选
+                        </button>
+                        <button id="batch-delete-artworks" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg text-sm font-medium transition-colors" disabled>
+                            <i class="fa fa-trash mr-1"></i> 批量删除
+                        </button>
+                    </div>
+                </div>
                 
                 <div id="artworks-list" class="space-y-4">
                     <!-- 作品列表将通过JavaScript动态生成 -->
@@ -480,8 +506,26 @@
                 </div>
                 
                 <div class="mb-6">
-                    <label for="exhibition-image" class="block text-sm font-medium text-neutral-700 mb-2">展览图片URL</label>
-                    <input type="url" id="exhibition-image" class="w-full px-4 py-2 rounded-lg border border-neutral-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="https://example.com/image.jpg" required>
+                    <label class="block text-sm font-medium text-neutral-700 mb-2">展览图片</label>
+                    <div class="flex flex-col gap-4">
+                        <div class="file-drop-area p-6 rounded-lg text-center" id="exhibition-image-drop">
+                            <input type="file" id="exhibition-image-upload" class="hidden" accept="image/*">
+                            <i class="fa fa-cloud-upload text-3xl text-neutral-400 mb-2"></i>
+                            <p class="text-neutral-600">点击或拖拽图片到此处上传</p>
+                            <p class="text-xs text-neutral-500 mt-1">支持 JPG, PNG 格式</p>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <input type="url" id="exhibition-image-url" class="flex-1 px-4 py-2 rounded-lg border border-neutral-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="或输入图片URL">
+                            <button type="button" id="exhibition-image-cloud" class="px-4 py-2 bg-neutral-100 hover:bg-neutral-200 rounded-lg transition-colors">
+                                <i class="fa fa-cloud mr-1"></i> 云端
+                            </button>
+                        </div>
+                        
+                        <div id="exhibition-image-preview" class="hidden">
+                            <img id="exhibition-image-preview-img" src="" alt="预览图" class="max-h-40 mx-auto rounded-lg">
+                        </div>
+                    </div>
                 </div>
                 
                 <div class="flex justify-end gap-4">
@@ -541,8 +585,31 @@
                 </div>
                 
                 <div class="mb-6">
-                    <label for="artwork-image" class="block text-sm font-medium text-neutral-700 mb-2">作品图片URL</label>
-                    <input type="url" id="artwork-image" class="w-full px-4 py-2 rounded-lg border border-neutral-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="https://example.com/image.jpg" required>
+                    <label class="block text-sm font-medium text-neutral-700 mb-2">作品图片 <span class="text-sm text-neutral-500">(可多选)</span></label>
+                    <div class="flex flex-col gap-4">
+                        <div class="file-drop-area p-6 rounded-lg text-center" id="artwork-image-drop">
+                            <input type="file" id="artwork-image-upload" class="hidden" accept="image/*" multiple>
+                            <i class="fa fa-cloud-upload text-3xl text-neutral-400 mb-2"></i>
+                            <p class="text-neutral-600">点击或拖拽图片到此处上传 (可多选)</p>
+                            <p class="text-xs text-neutral-500 mt-1">支持 JPG, PNG 格式</p>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <button type="button" id="artwork-image-cloud" class="flex-1 px-4 py-2 bg-neutral-100 hover:bg-neutral-200 rounded-lg transition-colors">
+                                <i class="fa fa-cloud mr-1"></i> 从云端选择
+                            </button>
+                            <button type="button" id="clear-selected-images" class="px-4 py-2 bg-neutral-100 hover:bg-neutral-200 rounded-lg transition-colors">
+                                <i class="fa fa-times mr-1"></i> 清除
+                            </button>
+                        </div>
+                        
+                        <!-- 已选择图片预览 -->
+                        <div id="selected-images-preview" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 hidden">
+                            <!-- 预览图将通过JavaScript动态生成 -->
+                        </div>
+                        
+                        <input type="hidden" id="artwork-images" value="">
+                    </div>
                 </div>
                 
                 <div class="flex justify-end gap-4">
@@ -554,6 +621,51 @@
                     </button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- 云端文件选择器模态框 -->
+    <div id="cloud-file-picker" class="fixed inset-0 bg-black/50 modal-backdrop z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-3xl max-h-[80vh] overflow-hidden flex flex-col">
+            <div class="p-6 border-b">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-bold text-primary">选择云端图片</h3>
+                    <button id="close-cloud-picker" class="text-neutral-500 hover:text-neutral-800 transition-colors">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                <p class="text-neutral-600 mt-1">从您的云端存储中选择图片</p>
+            </div>
+            
+            <div class="p-6 overflow-y-auto flex-1">
+                <div class="flex justify-between items-center mb-6">
+                    <div class="flex items-center gap-3">
+                        <button class="px-3 py-1 bg-neutral-100 hover:bg-neutral-200 rounded text-sm transition-colors">
+                            <i class="fa fa-folder-open mr-1"></i> 全部图片
+                        </button>
+                        <button class="px-3 py-1 bg-neutral-100 hover:bg-neutral-200 rounded text-sm transition-colors">
+                            <i class="fa fa-clock-o mr-1"></i> 最近上传
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <input type="text" placeholder="搜索图片..." class="pl-9 pr-4 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                        <i class="fa fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400"></i>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4" id="cloud-files-container">
+                    <!-- 云端文件将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <div class="p-6 border-t flex justify-end gap-3">
+                <button id="cancel-cloud-selection" class="px-6 py-2 border border-neutral-300 rounded-lg font-medium hover:bg-neutral-100 transition-colors">
+                    取消
+                </button>
+                <button id="confirm-cloud-selection" class="px-6 py-2 bg-primary hover:bg-primary/90 text-white rounded-lg font-medium transition-colors">
+                    确认选择
+                </button>
+            </div>
         </div>
     </div>
 
@@ -591,7 +703,7 @@
                 year: "2021",
                 category: "painting",
                 description: "这幅作品通过细腻的笔触描绘了山间晨雾缭绕的景象，展现了大自然的神秘与宁静。",
-                image: "https://picsum.photos/id/1015/800/1000"
+                images: ["https://picsum.photos/id/1015/800/1000"]
             },
             {
                 id: 2,
@@ -600,7 +712,7 @@
                 year: "2022",
                 category: "photography",
                 description: "从高空俯瞰城市的天际线，展现了现代都市的繁华与活力。",
-                image: "https://picsum.photos/id/1031/800/1000"
+                images: ["https://picsum.photos/id/1031/800/1000"]
             },
             {
                 id: 3,
@@ -609,7 +721,7 @@
                 year: "2020",
                 category: "sculpture",
                 description: "这座雕塑作品探索了人类思考的姿态，采用青铜材质，展现了思想的力量。",
-                image: "https://picsum.photos/id/1025/800/1000"
+                images: ["https://picsum.photos/id/1025/800/1000"]
             },
             {
                 id: 4,
@@ -618,7 +730,7 @@
                 year: "2023",
                 category: "digital",
                 description: "通过数字技术创作的抽象作品，展现了虚拟与现实交织的梦境世界。",
-                image: "https://picsum.photos/id/1039/800/1000"
+                images: ["https://picsum.photos/id/1039/800/1000"]
             },
             {
                 id: 5,
@@ -627,7 +739,7 @@
                 year: "2021",
                 category: "painting",
                 description: "这幅油画作品捕捉了海洋的变幻莫测，通过色彩的层次表现海水的深度与动感。",
-                image: "https://picsum.photos/id/1029/800/1000"
+                images: ["https://picsum.photos/id/1029/800/1000"]
             },
             {
                 id: 6,
@@ -636,8 +748,20 @@
                 year: "2022",
                 category: "photography",
                 description: "聚焦城市中被忽略的角落，展现日常生活中的细微之美。",
-                image: "https://picsum.photos/id/1057/800/1000"
+                images: ["https://picsum.photos/id/1057/800/1000"]
             }
+        ];
+        
+        // 模拟云端文件数据
+        const cloudFiles = [
+            { id: 1, name: "艺术作品1.jpg", url: "https://picsum.photos/id/1019/400/400", date: "2023-05-15" },
+            { id: 2, name: "雕塑展览.jpg", url: "https://picsum.photos/id/1024/400/400", date: "2023-06-20" },
+            { id: 3, name: "抽象画.png", url: "https://picsum.photos/id/1039/400/400", date: "2023-07-05" },
+            { id: 4, name: "油画风景.jpg", url: "https://picsum.photos/id/1043/400/400", date: "2023-07-18" },
+            { id: 5, name: "现代艺术.jpg", url: "https://picsum.photos/id/1056/400/400", date: "2023-08-02" },
+            { id: 6, name: "摄影作品.png", url: "https://picsum.photos/id/1059/400/400", date: "2023-08-15" },
+            { id: 7, name: "水彩画.jpg", url: "https://picsum.photos/id/1069/400/400", date: "2023-08-22" },
+            { id: 8, name: "装置艺术.jpg", url: "https://picsum.photos/id/1074/400/400", date: "2023-09-01" }
         ];
         
         // 保存数据到localStorage
@@ -690,7 +814,12 @@
                 artworkCard.className = `bg-white rounded-xl overflow-hidden shadow-sm hover-lift ${artwork.category}`;
                 artworkCard.innerHTML = `
                     <div class="relative h-80 overflow-hidden">
-                        <img src="${artwork.image}" alt="${artwork.title}" class="w-full h-full object-cover">
+                        <img src="${artwork.images[0]}" alt="${artwork.title}" class="w-full h-full object-cover">
+                        ${artwork.images.length > 1 ? `
+                            <div class="absolute top-4 left-4 bg-secondary/90 text-white text-xs font-medium px-2 py-1 rounded flex items-center">
+                                <i class="fa fa-picture-o mr-1"></i> ${artwork.images.length}张
+                            </div>
+                        ` : ''}
                         <div class="absolute top-4 right-4 bg-secondary text-white text-sm font-medium px-3 py-1 rounded-full">
                             ${getCategoryName(artwork.category)}
                         </div>
@@ -760,343 +889,4 @@
                 button.addEventListener('click', () => editExhibition(parseInt(button.dataset.id)));
             });
             
-            document.querySelectorAll('.delete-exhibition').forEach(button => {
-                button.addEventListener('click', () => deleteExhibition(parseInt(button.dataset.id)));
-            });
-        }
-        
-        // 渲染管理员面板中的作品列表
-        function renderAdminArtworks() {
-            const container = document.getElementById('artworks-list');
-            container.innerHTML = '';
-            
-            if (artworks.length === 0) {
-                container.innerHTML = '<p class="text-neutral-500 text-center py-6">暂无作品数据</p>';
-                return;
-            }
-            
-            artworks.forEach(artwork => {
-                const artworkItem = document.createElement('div');
-                artworkItem.className = 'bg-neutral-50 p-4 rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-4';
-                artworkItem.innerHTML = `
-                    <div class="flex items-center gap-4">
-                        <img src="${artwork.image}" alt="${artwork.title}" class="w-20 h-20 object-cover rounded">
-                        <div>
-                            <h4 class="font-bold">${artwork.title}</h4>
-                            <p class="text-sm text-neutral-600">${artwork.artist} · ${getCategoryName(artwork.category)}</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-2">
-                        <button class="edit-artwork px-3 py-1 bg-primary/10 text-primary rounded hover:bg-primary/20 transition-colors" data-id="${artwork.id}">
-                            <i class="fa fa-edit"></i> 编辑
-                        </button>
-                        <button class="delete-artwork px-3 py-1 bg-red-100 text-red-600 rounded hover:bg-red-200 transition-colors" data-id="${artwork.id}">
-                            <i class="fa fa-trash"></i> 删除
-                        </button>
-                    </div>
-                `;
-                container.appendChild(artworkItem);
-            });
-            
-            // 添加编辑和删除事件监听
-            document.querySelectorAll('.edit-artwork').forEach(button => {
-                button.addEventListener('click', () => editArtwork(parseInt(button.dataset.id)));
-            });
-            
-            document.querySelectorAll('.delete-artwork').forEach(button => {
-                button.addEventListener('click', () => deleteArtwork(parseInt(button.dataset.id)));
-            });
-        }
-        
-        // 添加新展览
-        function addExhibition() {
-            document.getElementById('exhibition-form-title').textContent = '添加新展览';
-            document.getElementById('exhibition-id').value = '';
-            document.getElementById('exhibition-form').reset();
-            document.getElementById('exhibition-form-modal').classList.remove('hidden');
-        }
-        
-        // 编辑展览
-        function editExhibition(id) {
-            const exhibition = exhibitions.find(item => item.id === id);
-            if (!exhibition) return;
-            
-            document.getElementById('exhibition-form-title').textContent = '编辑展览';
-            document.getElementById('exhibition-id').value = exhibition.id;
-            document.getElementById('exhibition-title').value = exhibition.title;
-            document.getElementById('exhibition-date').value = exhibition.date;
-            document.getElementById('exhibition-description').value = exhibition.description;
-            document.getElementById('exhibition-image').value = exhibition.image;
-            
-            document.getElementById('exhibition-form-modal').classList.remove('hidden');
-        }
-        
-        // 保存展览
-        function saveExhibition(event) {
-            event.preventDefault();
-            
-            const id = document.getElementById('exhibition-id').value;
-            const title = document.getElementById('exhibition-title').value;
-            const date = document.getElementById('exhibition-date').value;
-            const description = document.getElementById('exhibition-description').value;
-            const image = document.getElementById('exhibition-image').value;
-            
-            if (id) {
-                // 编辑现有展览
-                const index = exhibitions.findIndex(item => item.id === parseInt(id));
-                if (index !== -1) {
-                    exhibitions[index] = {
-                        ...exhibitions[index],
-                        title,
-                        date,
-                        description,
-                        image
-                    };
-                }
-            } else {
-                // 添加新展览
-                const newId = exhibitions.length > 0 
-                    ? Math.max(...exhibitions.map(item => item.id)) + 1 
-                    : 1;
-                
-                exhibitions.push({
-                    id: newId,
-                    title,
-                    date,
-                    description,
-                    image
-                });
-            }
-            
-            saveData();
-            renderExhibitions();
-            document.getElementById('exhibition-form-modal').classList.add('hidden');
-        }
-        
-        // 删除展览
-        function deleteExhibition(id) {
-            if (confirm('确定要删除这个展览吗？')) {
-                exhibitions = exhibitions.filter(item => item.id !== id);
-                saveData();
-                renderExhibitions();
-            }
-        }
-        
-        // 添加新作品
-        function addArtwork() {
-            document.getElementById('artwork-form-title').textContent = '添加新作品';
-            document.getElementById('artwork-id').value = '';
-            document.getElementById('artwork-form').reset();
-            document.getElementById('artwork-form-modal').classList.remove('hidden');
-        }
-        
-        // 编辑作品
-        function editArtwork(id) {
-            const artwork = artworks.find(item => item.id === id);
-            if (!artwork) return;
-            
-            document.getElementById('artwork-form-title').textContent = '编辑作品';
-            document.getElementById('artwork-id').value = artwork.id;
-            document.getElementById('artwork-title').value = artwork.title;
-            document.getElementById('artwork-artist').value = artwork.artist;
-            document.getElementById('artwork-year').value = artwork.year;
-            document.getElementById('artwork-category').value = artwork.category;
-            document.getElementById('artwork-description').value = artwork.description;
-            document.getElementById('artwork-image').value = artwork.image;
-            
-            document.getElementById('artwork-form-modal').classList.remove('hidden');
-        }
-        
-        // 保存作品
-        function saveArtwork(event) {
-            event.preventDefault();
-            
-            const id = document.getElementById('artwork-id').value;
-            const title = document.getElementById('artwork-title').value;
-            const artist = document.getElementById('artwork-artist').value;
-            const year = document.getElementById('artwork-year').value;
-            const category = document.getElementById('artwork-category').value;
-            const description = document.getElementById('artwork-description').value;
-            const image = document.getElementById('artwork-image').value;
-            
-            if (id) {
-                // 编辑现有作品
-                const index = artworks.findIndex(item => item.id === parseInt(id));
-                if (index !== -1) {
-                    artworks[index] = {
-                        ...artworks[index],
-                        title,
-                        artist,
-                        year,
-                        category,
-                        description,
-                        image
-                    };
-                }
-            } else {
-                // 添加新作品
-                const newId = artworks.length > 0 
-                    ? Math.max(...artworks.map(item => item.id)) + 1 
-                    : 1;
-                
-                artworks.push({
-                    id: newId,
-                    title,
-                    artist,
-                    year,
-                    category,
-                    description,
-                    image
-                });
-            }
-            
-            saveData();
-            renderArtworks(document.querySelector('.art-filter-btn.active').dataset.filter);
-            document.getElementById('artwork-form-modal').classList.add('hidden');
-        }
-        
-        // 删除作品
-        function deleteArtwork(id) {
-            if (confirm('确定要删除这个作品吗？')) {
-                artworks = artworks.filter(item => item.id !== id);
-                saveData();
-                renderArtworks(document.querySelector('.art-filter-btn.active').dataset.filter);
-            }
-        }
-        
-        // 管理员登录
-        function adminLogin(event) {
-            event.preventDefault();
-            const password = document.getElementById('admin-password').value;
-            
-            // 默认密码为 'admin123'，实际应用中应使用加密和更安全的验证方式
-            if (password === 'admin123') {
-                document.getElementById('admin-login-modal').classList.add('hidden');
-                document.getElementById('admin-panel-modal').classList.remove('hidden');
-                document.getElementById('admin-password').value = '';
-            } else {
-                alert('密码错误，请重试');
-            }
-        }
-        
-        // 页面加载完成后初始化
-        document.addEventListener('DOMContentLoaded', function() {
-            // 渲染展览和作品
-            renderExhibitions();
-            renderArtworks();
-            
-            // 移动端菜单切换
-            document.getElementById('mobile-menu-toggle').addEventListener('click', function() {
-                document.getElementById('mobile-menu').classList.toggle('hidden');
-            });
-            
-            // 作品过滤
-            document.querySelectorAll('.art-filter-btn').forEach(button => {
-                button.addEventListener('click', function() {
-                    // 更新活跃状态
-                    document.querySelectorAll('.art-filter-btn').forEach(btn => {
-                        btn.classList.remove('active');
-                    });
-                    this.classList.add('active');
-                    
-                    // 过滤作品
-                    renderArtworks(this.dataset.filter);
-                });
-            });
-            
-            // 管理员登录相关
-            document.getElementById('admin-btn').addEventListener('click', function() {
-                document.getElementById('admin-login-modal').classList.remove('hidden');
-            });
-            
-            document.getElementById('mobile-admin-btn').addEventListener('click', function() {
-                document.getElementById('mobile-menu').classList.add('hidden');
-                document.getElementById('admin-login-modal').classList.remove('hidden');
-            });
-            
-            document.getElementById('admin-login-form').addEventListener('submit', adminLogin);
-            
-            document.getElementById('close-login-modal').addEventListener('click', function() {
-                document.getElementById('admin-login-modal').classList.add('hidden');
-                document.getElementById('admin-password').value = '';
-            });
-            
-            // 管理员面板相关
-            document.getElementById('close-admin-panel').addEventListener('click', function() {
-                document.getElementById('admin-panel-modal').classList.add('hidden');
-            });
-            
-            // 管理员标签切换
-            document.querySelectorAll('.admin-tab-btn').forEach(button => {
-                button.addEventListener('click', function() {
-                    // 更新标签按钮状态
-                    document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-                        btn.classList.remove('active', 'border-primary', 'text-primary');
-                        btn.classList.add('border-transparent', 'text-neutral-500');
-                    });
-                    this.classList.add('active', 'border-primary', 'text-primary');
-                    this.classList.remove('border-transparent', 'text-neutral-500');
-                    
-                    // 显示对应内容
-                    const tab = this.dataset.tab;
-                    document.querySelectorAll('.admin-tab-content').forEach(content => {
-                        content.classList.add('hidden');
-                        content.classList.remove('active');
-                    });
-                    document.getElementById(`${tab}-tab`).classList.remove('hidden');
-                    document.getElementById(`${tab}-tab`).classList.add('active');
-                });
-            });
-            
-            // 展览管理
-            document.getElementById('add-exhibition-btn').addEventListener('click', addExhibition);
-            document.getElementById('exhibition-form').addEventListener('submit', saveExhibition);
-            document.getElementById('cancel-exhibition').addEventListener('click', function() {
-                document.getElementById('exhibition-form-modal').classList.add('hidden');
-            });
-            
-            // 作品管理
-            document.getElementById('add-artwork-btn').addEventListener('click', addArtwork);
-            document.getElementById('artwork-form').addEventListener('submit', saveArtwork);
-            document.getElementById('cancel-artwork').addEventListener('click', function() {
-                document.getElementById('artwork-form-modal').classList.add('hidden');
-            });
-            
-            // 滚动时导航栏样式变化
-            window.addEventListener('scroll', function() {
-                const nav = document.getElementById('main-nav');
-                if (window.scrollY > 50) {
-                    nav.classList.add('py-2', 'shadow');
-                    nav.classList.remove('py-4');
-                } else {
-                    nav.classList.add('py-4');
-                    nav.classList.remove('py-2', 'shadow');
-                }
-            });
-            
-            // 平滑滚动
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    
-                    const targetId = this.getAttribute('href');
-                    if (targetId === '#') return;
-                    
-                    const targetElement = document.querySelector(targetId);
-                    if (targetElement) {
-                        // 关闭移动菜单（如果打开）
-                        document.getElementById('mobile-menu').classList.add('hidden');
-                        
-                        // 滚动到目标位置
-                        window.scrollTo({
-                            top: targetElement.offsetTop - 80,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-        });
-    </script>
-</body>
-</html>
-    
+            document.querySelectorAll('.delete-exhibition').
