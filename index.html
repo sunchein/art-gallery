@@ -523,7 +523,7 @@
                         </div>
                         
                         <div id="exhibition-image-preview" class="hidden">
-                            <img id="exhibition-image-preview-img" src="" alt="预览图" class="max-h-40 mx-auto rounded-lg">
+                            <img id="exhibition-image-preview-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="预览图" class="max-h-40 mx-auto rounded-lg">
                         </div>
                     </div>
                 </div>
@@ -878,18 +878,57 @@
         // 渲染管理员面板中的展览列表
         function renderAdminExhibitions() {
             const container = document.getElementById('exhibitions-list');
+            if (!container) return;
             container.innerHTML = '';
-            
+
             if (exhibitions.length === 0) {
                 container.innerHTML = '<p class="text-neutral-500 text-center py-6">暂无展览数据</p>';
                 return;
             }
-            
+
             exhibitions.forEach(exhibition => {
                 const exhibitionItem = document.createElement('div');
                 exhibitionItem.className = 'bg-neutral-50 p-4 rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-4';
                 exhibitionItem.innerHTML = `
                     <div class="flex items-center gap-4">
                         <img src="${exhibition.image}" alt="${exhibition.title}" class="w-20 h-20 object-cover rounded">
-                        <div>
-                            
+                        <div class="space-y-1">
+                            <h4 class="font-medium">${exhibition.title}</h4>
+                            <p class="text-sm text-neutral-500">${exhibition.date}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(exhibitionItem);
+            });
+        }
+
+        // 渲染管理员面板中的作品列表
+        function renderAdminArtworks() {
+            const container = document.getElementById('artworks-list');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (artworks.length === 0) {
+                container.innerHTML = '<p class="text-neutral-500 text-center py-6">暂无作品数据</p>';
+                return;
+            }
+
+            artworks.forEach(artwork => {
+                const artworkItem = document.createElement('div');
+                artworkItem.className = 'bg-neutral-50 p-4 rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-4';
+                artworkItem.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <img src="${artwork.images[0]}" alt="${artwork.title}" class="w-20 h-20 object-cover rounded">
+                        <div class="space-y-1">
+                            <h4 class="font-medium">${artwork.title}</h4>
+                            <p class="text-sm text-neutral-500">${artwork.artist}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(artworkItem);
+            });
+        }
+
+    </script>
+</body>
+</html>
