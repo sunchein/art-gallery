@@ -893,3 +893,110 @@
                         <img src="${exhibition.image}" alt="${exhibition.title}" class="w-20 h-20 object-cover rounded">
                         <div>
                             
+                            <h4 class="font-semibold">${exhibition.title}</h4>
+                            <p class="text-sm text-neutral-600">${exhibition.date}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 self-end md:self-auto">
+                        <button class="edit-exhibition-btn px-3 py-1.5 text-sm bg-white border border-neutral-300 rounded hover:bg-neutral-100" data-id="${exhibition.id}">
+                            编辑
+                        </button>
+                        <button class="delete-exhibition-btn px-3 py-1.5 text-sm bg-red-500 text-white rounded hover:bg-red-600" data-id="${exhibition.id}">
+                            删除
+                        </button>
+                    </div>
+                `;
+                container.appendChild(exhibitionItem);
+            });
+
+            document.querySelectorAll('.delete-exhibition-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.dataset.id);
+                    exhibitions = exhibitions.filter(item => item.id !== id);
+                    saveData();
+                    renderExhibitions();
+                    showNotification('展览已删除');
+                });
+            });
+
+            document.querySelectorAll('.edit-exhibition-btn').forEach(btn => {
+                btn.addEventListener('click', () => showNotification('编辑功能可按需扩展'));
+            });
+        }
+
+        function renderAdminArtworks() {
+            const container = document.getElementById('artworks-list');
+            container.innerHTML = '';
+
+            if (artworks.length === 0) {
+                container.innerHTML = '<p class="text-neutral-500 text-center py-6">暂无作品数据</p>';
+                return;
+            }
+
+            artworks.forEach(artwork => {
+                const artworkItem = document.createElement('div');
+                artworkItem.className = 'bg-neutral-50 p-4 rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-4';
+                artworkItem.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <img src="${artwork.images[0]}" alt="${artwork.title}" class="w-20 h-20 object-cover rounded">
+                        <div>
+                            <h4 class="font-semibold">${artwork.title}</h4>
+                            <p class="text-sm text-neutral-600">${artwork.artist} · ${getCategoryName(artwork.category)}</p>
+                        </div>
+                    </div>
+                    <button class="delete-artwork-btn px-3 py-1.5 text-sm bg-red-500 text-white rounded hover:bg-red-600 self-end md:self-auto" data-id="${artwork.id}">
+                        删除
+                    </button>
+                `;
+                container.appendChild(artworkItem);
+            });
+
+            document.querySelectorAll('.delete-artwork-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.dataset.id);
+                    artworks = artworks.filter(item => item.id !== id);
+                    saveData();
+                    renderArtworks();
+                    showNotification('作品已删除');
+                });
+            });
+        }
+
+        function showExhibitionDetail(id) {
+            const exhibition = exhibitions.find(item => item.id === id);
+            if (!exhibition) return;
+            showNotification(`展览：${exhibition.title}`);
+        }
+
+        function showArtworkDetail(id) {
+            const artwork = artworks.find(item => item.id === id);
+            if (!artwork) return;
+            showNotification(`作品：${artwork.title}`);
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const msg = document.getElementById('notification-message');
+            if (!notification || !msg) return;
+            msg.textContent = message;
+            notification.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                notification.classList.add('translate-y-20', 'opacity-0');
+            }, 1800);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderExhibitions();
+            renderArtworks();
+
+            document.querySelectorAll('.art-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.art-filter-btn').forEach(item => item.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderArtworks(btn.dataset.filter);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
